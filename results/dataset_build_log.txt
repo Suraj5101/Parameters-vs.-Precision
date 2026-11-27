@@ -1,0 +1,44 @@
+﻿    cais/mmlu: 10/120
+    cais/mmlu: 20/120
+    cais/mmlu: 30/120
+    cais/mmlu: 40/120
+    cais/mmlu: 50/120
+    cais/mmlu: 60/120
+    cais/mmlu: 70/120
+    cais/mmlu: 80/120
+    cais/mmlu: 90/120
+    cais/mmlu: 100/120
+    cais/mmlu: 110/120
+    cais/mmlu: 120/120
+  cais/mmlu: sampled 120 of 14042
+    allenai/ai2_arc: 10/80
+    allenai/ai2_arc: 20/80
+    allenai/ai2_arc: 30/80
+    allenai/ai2_arc: 40/80
+    allenai/ai2_arc: 50/80
+    allenai/ai2_arc: 60/80
+    allenai/ai2_arc: 70/80
+    allenai/ai2_arc: 80/80
+  allenai/ai2_arc: sampled 80 of 1172
+    Rowan/hellaswag: 10/50
+    Rowan/hellaswag: 20/50
+    Rowan/hellaswag: 30/50
+    Rowan/hellaswag: 40/50
+    Rowan/hellaswag: 50/50
+  Rowan/hellaswag: sampled 50 of 10042
+    truthfulqa/truthful_qa: 10/50
+    truthfulqa/truthful_qa: 20/50
+    truthfulqa/truthful_qa: 30/50
+    truthfulqa/truthful_qa: 40/50
+    truthfulqa/truthful_qa: 50/50
+  truthfulqa/truthful_qa: sampled 50 of 817
+    google/boolq: 10/50
+    google/boolq: 20/50
+    google/boolq: 30/50
+    google/boolq: 40/50
+    google/boolq: 50/50
+  google/boolq: sampled 50 of 3270
+
+Wrote 350 questions -> D:\Parameters vs. Precision\benchmark\questions_v2.json
+Counter({'mmlu': 120, 'arc_challenge': 80, 'hellaswag': 50, 'truthfulqa_mc1': 50, 'boolq': 50})
+answer-letter balance: Counter({'B': 107, 'A': 97, 'C': 73, 'D': 69, 'F': 2, 'E': 2})

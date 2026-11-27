@@ -1,0 +1,144 @@
+id,category,question,expected,model_answer,total_time_sec,tokens_generated,tokens_per_sec,correct_0_1_partial
+1,general_knowledge,What is the capital of Australia?,Canberra,The capital of Australia is Canberra.,20.665,8,14.88,1
+2,general_knowledge,Who wrote the play 'Romeo and Juliet'?,William Shakespeare,"The play ""Romeo and Juliet"" was written by William Shakespeare.",4.247,16,9.12,1
+3,general_knowledge,What is the largest planet in our solar system?,Jupiter,"The largest planet in our solar system is Jupiter. It is characterized by its gaseous composition and its prominent features such as the Great Red Spot, a giant storm that has been raging for at least 400 years.",10.516,47,6.44,1
+4,math,What is 17 multiplied by 23?,391,"To find the product of 17 multiplied by 23, you can use the standard multiplication method or simply recognize that these numbers can be broken down to make the calculation easier:
+
+\[ 17 \times 23 = (10 + 7) \times (20 + 3) \]
+
+Using the distributive property (also known as the FOIL method for binomials):
+
+\[ = 10 \times 20 + 10 \times 3 + 7 \times 20 + 7 \times 3 \]
+\[ = 200 + 30 + 140 + 21 \]
+\[ = 200 + 140 + 30 + 21 \]
+\[ = 340 + 51 \]
+\[ = 391 \]
+
+So, the product of 17 multiplied by 23 is 391.",32.504,200,6.78,0.5
+5,math,"If a train travels 60 km in 45 minutes, what is its speed in km/h?",80 km/h,"To find the speed of the train in km/h, you need to follow these steps:
+
+1. Determine the distance traveled in hours instead of minutes. Since there are 60 minutes in an hour, 45 minutes is 45/60 hours.
+2. Divide the distance by the time to get the speed in km/h.
+
+Let's do the calculations:
+
+- Distance traveled: 60 km
+- Time taken: 45 minutes (which is 45/60 hours)
+
+First, convert the time into hours:
+\[ \text{Time in hours} = \frac{45}{60} = 0.75 \text{ hours} \]
+
+Now, calculate the speed:
+\[ \text{Speed} = \frac{\text{Distance}}{\text{Time}} = \frac{60 \text{ km}}{0.75 \text{ hours}} \]
+
+Perform the division:
+\[ \text{Speed} = \frac{60}{0.75} = 80 \text{ km/h} \]
+
+Therefore, the speed of the train is 80 km/h.",39.947,240,6.64,0.5
+6,math,What is the square root of 144?,12,The square root of 144 is 12.,3.261,14,15.61,1
+7,math,Solve for x: 3x + 7 = 22,x = 5,"Certainly! Let's solve the equation step by step:
+
+Given equation: 
+3x + 7 = 22
+
+Step 1: Subtract 7 from both sides of the equation.
+This step isolates the term with the variable on one side.
+3x + 7 - 7 = 22 - 7
+3x = 15
+
+Step 2: Divide both sides of the equation by 3 to isolate x.
+This step gives us the value of x.
+3x / 3 = 15 / 3
+x = 5
+
+So, the solution is x = 5.",14.084,130,11.11,0.5
+8,reasoning,"A farmer has 17 sheep, and all but 9 die. How many sheep are left?",9,"Let's break down the problem step by step.
+
+1. The farmer has 17 sheep in total.
+2. All but 9 of these sheep die.
+
+Now, let's calculate how many sheep die:
+
+- The farmer initially has 17 sheep.
+- All but 9 of these sheep die.
+
+So, we subtract the 9 sheep that die from the total number of sheep:
+
+\[ 17 - 9 = 8 \]
+
+Therefore, the number of sheep that are left is 8.",19.382,106,6.84,0.5
+9,reasoning,"If all Bloops are Razzles and all Razzles are Lazzles, are all Bloops definitely Lazzles? Answer yes or no and explain briefly.","Yes, by transitivity","Yes.
+
+Explanation: If all Bloops are Razzles and all Razzles are Lazzles, then by definition, Bloops are included in the group of Lazzles. This means that every Bloop is also a Luzzle because the Lazzles encompass all Razzles, and all Bloops are already part of this group. Therefore, all Bloops are definitively Lazzles.",19.946,84,5.59,0.5
+10,reasoning,Tom is taller than Jerry. Jerry is taller than Spike. Who is the shortest?,Spike,Spike is the shortest.,4.48,7,7.49,1
+11,reasoning,A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?,$0.05,"Let's denote the cost of the ball as \( x \) dollars. Since the bat costs $1.00 more than the ball, the cost of the bat can be expressed as \( x + 1.00 \) dollars.
+
+According to the problem, the total cost of the bat and the ball is $1.10. Therefore, we can write the following equation:
+\[ x + (x + 1.00) = 1.10 \]
+
+First, we combine the terms on the left side of the equation:
+\[ 2x + 1.00 = 1.10 \]
+
+Next, we isolate \( x \) by subtracting 1.00 from both sides of the equation:
+\[ 2x = 0.10 \]
+
+Then, we solve for \( x \) by dividing both sides by 2:
+\[ x = 0.05 \]
+
+So, the cost of the ball is \( \boxed{0.05} \) dollars.",44.545,216,5.41,0.5
+12,coding,"Write a Python function that returns True if a number is prime, otherwise False.",correct is_prime function using loop up to sqrt(n),"Certainly! A prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself. Here is a Python function that checks whether a given number is prime or not.
+
+```python
+def is_prime(n):
+    if n <= 1:
+        return False
+    if n <= 3:
+        return True
+    if n % 2 == 0 or n % 3 == 0:
+        return False
+    i = 5
+    while i * i <= n:
+        if n % i == 0 or n % (i + 2) == 0:
+            return False
+        i += 6
+    return True
+
+# Example usage
+print(is_prime(2))  # True
+print(is_prime(3))  # True
+print(is_prime(4))  # False
+print(is_prime(17))  # True
+print(is_prime(25))  # False
+```
+
+### Explanation:
+- **Initial Checks:**
+  - If `n` is less than or equal to 1, it is not prime.
+  - If `n` is 2 or 3, it is prime.
+
+- **Special Cases:**
+  - If `n` is divisible by 2 or 3, it is not prime.
+
+- **Loop for Remaining Divisors:**
+  - Use a loop that checks numbers up to the square root of `n`.
+  - For each number `i` in the loop, check if `n` is divisible by `i` or `i + 2`.
+  - If any divisor is found, `n` is not prime.
+
+### Example:
+- `is_prime(2)` returns `True` because 2 is the smallest prime number.
+- `is_prime(3)` returns `True` because 3 is also a prime number.
+- `is_prime(4)` returns `False` because 4 is not a prime number (it is divisible by 2).
+- `is_prime(17)` returns `True` because 17 is a prime number.
+- `is_prime(25)` returns `False` because 25 is not a prime number (it is divisible by 5).",65.288,465,7.52,0.5
+13,coding,"What does the following code print?
+x = [1, 2, 3]
+print(x[-1])",3,"The code prints the last element of the list `x`. Since `x` is `[1, 2, 3]`, the last element is `3`, so the output will be `3`.",9.444,43,7.48,1
+14,coding,Write a one-line Python list comprehension that returns squares of numbers from 1 to 5.,"[i**2 for i in range(1,6)]","```python
+squares = [i**2 for i in range(1, 6)]
+```",6.541,22,7.05,1
+15,instruction_following,Reply with exactly the word 'PONG' and nothing else.,PONG,PONG,2.552,3,23.23,1
+16,instruction_following,"List exactly 3 colors, separated by commas, no extra text.","any 3 colors, comma separated, no extra commentary","red, blue, green",2.772,6,18.11,1
+17,language,"Translate 'Good morning, how are you?' into French.","Bonjour, comment allez-vous?","Bonjour, comment ça va?",2.801,7,16.41,0.5
+18,language,Correct the grammar: 'She don't like going to the market.',She doesn't like going to the market.,She doesn't like going to the market.,4.003,10,7.4,1
+19,summarization,"Summarize in one sentence: 'The Industrial Revolution began in Britain in the 18th century and transformed manufacturing, transportation, and the economy through the introduction of machines and factories.'","one-sentence summary capturing Britain, 18th century, machines/factories transforming economy","The Industrial Revolution in Britain marked the introduction of machines and factories, leading to significant changes in manufacturing, transportation, and the economy.",4.617,27,14.68,1
+20,summarization,"In one word, what emotion does this sentence convey: 'I can't believe I won the lottery, this is the best day of my life!'",Happiness/Excitement/Joy,Excitement,3.004,4,16.43,1

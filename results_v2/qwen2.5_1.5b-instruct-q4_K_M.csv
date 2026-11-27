@@ -1,0 +1,351 @@
+id,source,gold,pred,correct,raw,prompt_tokens,gen_tokens,wall_sec
+1,mmlu,C,C,1,C. Nephrolithiasis,102,9,3.387
+2,mmlu,D,D,1,D. Synapse,94,5,2.834
+3,mmlu,A,D,0,D. A and B,87,6,2.763
+4,mmlu,D,B,0,B. It's much too cool to emit visible light,114,12,3.323
+5,mmlu,C,C,1,C. Their rapid rotation flings the mass near the equ,136,12,3.527
+6,mmlu,B,B,1,B. Four valves and four chambers.,87,9,2.953
+7,mmlu,D,D,1,D. The descendants would regain the ability to reproduce sexually because,173,12,3.908
+8,mmlu,D,B,0,B. 9 lines,128,6,3.135
+9,mmlu,C,B,0,B. 239.2 MHz,112,10,3.195
+10,mmlu,D,D,1,D. the threat is often permanent until the entire disk is,128,12,3.412
+11,mmlu,C,A,0,"A. 10,000 bytes/second",186,12,4.037
+12,mmlu,A,C,0,C. I and II only,142,7,3.592
+13,mmlu,C,D,0,D. The students’ behavior change was stronger in response to,243,12,4.769
+14,mmlu,A,B,0,B. a helium-neon laser,97,8,2.942
+15,mmlu,D,D,1,D. Tor browser,102,5,2.906
+16,mmlu,D,D,1,D. ratio of force to mass is the same.,127,12,3.384
+17,mmlu,C,C,1,C. waves,83,4,2.666
+18,mmlu,A,C,0,C. Both of these,82,6,2.741
+19,mmlu,B,B,1,B. 3000 N,123,9,3.254
+20,mmlu,B,B,1,B. Uncorrelated,115,6,3.033
+21,mmlu,B,B,1,B. 0.67.,112,9,3.156
+22,mmlu,D,B,0,B. the output is HIGH,92,7,2.859
+23,mmlu,B,B,1,B. 1 hour 12 minutes,121,10,3.249
+24,mmlu,B,B,1,B. 0.07,88,8,2.858
+25,mmlu,C,C,1,C. 4(2x — 6) and,118,12,3.322
+26,mmlu,B,B,1,B,113,2,2.854
+27,mmlu,B,B,1,B,212,2,3.828
+28,mmlu,D,A,0,A. (E ⊃ F) ∨ (C,164,12,3.733
+29,mmlu,D,D,1,D. It is the differential survival and reproduction of the most,112,12,3.222
+30,mmlu,A,C,0,C,150,2,3.156
+31,mmlu,A,A,1,"A. Cell wall, DNA, and plasma membrane",116,11,3.242
+32,mmlu,A,A,1,"A. 70 pm, 1402",139,12,3.525
+33,mmlu,A,A,1,"A. int(x, base)",95,8,2.969
+34,mmlu,B,B,1,B.,207,3,3.86
+35,mmlu,C,B,0,"B. Cardinal Mazarin, his regent and foreign",513,12,7.279
+36,mmlu,C,C,1,C. It used information obtained through experimentation to conceptualize the,390,12,6.081
+37,mmlu,B,D,0,D. Challenges to the monopoly on truth held by the Roman,539,12,7.538
+38,mmlu,D,D,1,D. overcrowding.,84,6,2.716
+39,mmlu,A,A,1,A. A map showing Atlanta as a hub for Delta Airlines,115,12,3.276
+40,mmlu,C,C,1,C. Information,88,4,2.766
+41,mmlu,C,D,0,D. High school students spending their Saturdays building homes for the,120,12,3.323
+42,mmlu,D,B,0,B,115,2,2.828
+43,mmlu,D,A,0,A. 16,117,6,3.086
+44,mmlu,A,,0,To determine the value of \( f(-2) \),107,12,3.204
+45,mmlu,D,B,0,B. 16,119,6,3.099
+46,mmlu,A,A,1,A. A superstar basketball player's $50 million earnings,107,12,3.203
+47,mmlu,D,D,1,D. Move the fulcrum to half its original distance,188,12,4.04
+48,mmlu,B,B,1,B,100,2,2.732
+49,mmlu,A,A,1,A. turning their heads toward stimuli when touched on their cheeks,107,12,3.247
+50,mmlu,C,A,0,A. black,73,4,2.575
+51,mmlu,A,A,1,A. the importance of physical contact to development.,101,11,3.163
+52,mmlu,A,C,0,C. We are 95% confident that the average,195,12,4.068
+53,mmlu,D,C,0,"C. For the same α, as the number of degrees",139,12,3.579
+54,mmlu,B,B,1,B. A proprietary colony in which the King entrusted government to,375,12,6.061
+55,mmlu,B,B,1,B.,341,3,5.061
+56,mmlu,A,C,0,C. The urban middle class,219,7,3.977
+57,mmlu,B,B,1,B. The empire became too large to control effectively.,335,12,5.447
+58,mmlu,D,B,0,B. The importance of ancestor worship,344,8,5.283
+59,mmlu,B,C,0,C. 72 hours,91,7,2.875
+60,mmlu,C,A,0,A.,100,3,2.768
+61,mmlu,C,C,1,C. False dilemma,104,5,2.95
+62,mmlu,D,D,1,D. Circular reasoning,90,5,2.765
+63,mmlu,D,D,1,D. North Pole,89,5,2.739
+64,mmlu,A,A,1,A. Investment levels diminish,93,6,2.851
+65,mmlu,B,B,1,B. L = 10^19 kg *,136,12,3.585
+66,mmlu,A,A,1,A. sometimes an action can be permissible even if it is,149,12,3.678
+67,mmlu,B,B,1,B. the exclusion may simply reflect an attachment to what is,133,12,3.48
+68,mmlu,A,A,1,A. cloned individuals are likely to experience psychological and social identity,104,12,3.206
+69,mmlu,A,B,0,B,103,2,2.74
+70,mmlu,B,B,1,B,108,2,2.846
+71,mmlu,A,B,0,"B. Wrong, Not wrong",159,7,3.546
+72,mmlu,B,B,1,"B. Wrong, Not wrong",165,7,3.183
+73,mmlu,C,B,0,"B. Wrong, Not wrong",147,7,3.052
+74,mmlu,B,B,1,"B. Wrong, Not wrong",158,7,3.082
+75,mmlu,D,B,0,"B. Wrong, Not wrong",160,7,3.073
+76,mmlu,C,B,0,"B. Wrong, Not wrong",149,7,3.033
+77,mmlu,B,B,1,"B. Wrong, Not wrong",151,7,3.029
+78,mmlu,A,B,0,"B. Wrong, Not wrong",167,7,3.167
+79,mmlu,C,B,0,"B. Wrong, Not wrong",159,7,3.074
+80,mmlu,B,B,1,B,147,2,3.163
+81,mmlu,B,C,0,"C. Soy, peanuts",142,6,3.305
+82,mmlu,C,C,1,C. Because without knowing the rationale for why one should act,215,12,5.099
+83,mmlu,B,B,1,"B. tends to be right, although this might be outweigh",123,12,3.392
+84,mmlu,D,A,0,A.,92,3,2.672
+85,mmlu,D,A,0,A. in a relativist way.,105,9,3.091
+86,mmlu,D,D,1,D. All of the above.,145,8,3.454
+87,mmlu,C,C,1,C. creationist,105,5,2.9
+88,mmlu,B,C,0,C. There have been substantial inventory write-offs just before the,171,12,3.863
+89,mmlu,A,A,1,A. Single.,109,5,2.899
+90,mmlu,C,B,0,B. Verify the existence of option holders in the issuer's,143,12,3.643
+91,mmlu,C,A,0,A. Accounting data that conforms with a special purpose framework other,135,12,3.485
+92,mmlu,B,B,1,B. 8%,134,6,3.229
+93,mmlu,B,D,0,"D. the farmer, unless the covenantee is disturbed",578,12,8.011
+94,mmlu,C,B,0,"B. Yes, because the conversation is hearsay and there",409,12,6.191
+95,mmlu,B,B,1,"B. No, because the offer was not accepted ",272,12,4.855
+96,mmlu,C,D,0,"D. The man, because under the doctrine of equitable est",356,12,5.677
+97,mmlu,D,D,1,"D. Yes, because the circumstances, including prior practice,",289,12,5.056
+98,mmlu,D,A,0,A. The owner retained an implied right to an exclusive license,305,12,5.292
+99,mmlu,D,A,0,A. admissible as a commonsense impression for which a,294,12,5.081
+100,mmlu,C,A,0,A. its power to tax and provide for the general welfare,137,12,3.546
+101,mmlu,B,C,0,"C. lose, because she failed to overcome the presumption.",307,12,5.19
+102,mmlu,C,A,0,A. Whether the voice on a sound recording is that of,174,12,3.866
+103,mmlu,A,A,1,A.,195,3,3.627
+104,mmlu,D,A,0,"A. The owner, because such advertising is protected by the",347,12,5.589
+105,mmlu,A,A,1,A. Displacement of the nucleus pulposus,277,11,4.911
+106,mmlu,B,D,0,D. MRI of the spine,191,7,3.811
+107,mmlu,D,A,0,A. agree to see Mrs. Wang’s daughter in therapy,234,12,4.523
+108,mmlu,A,D,0,D. Clearly unethical.,132,6,3.191
+109,mmlu,C,C,1,C.,85,3,2.594
+110,mmlu,B,B,1,B. acetylcholine,89,7,2.855
+111,mmlu,B,D,0,D. Expert and informational,96,6,2.879
+112,mmlu,A,A,1,A.,98,3,2.756
+113,mmlu,D,D,1,D. All of these options.,258,8,4.591
+114,mmlu,D,D,1,D. All of these options.,137,8,3.322
+115,mmlu,C,C,1,C. Karl Marx and Friedrich Engels,105,9,3.068
+116,mmlu,C,C,1,C. a diverse range of products aimed at niche markets,118,12,3.291
+117,mmlu,B,C,0,C.,88,3,2.623
+118,mmlu,C,A,0,A.,87,3,2.643
+119,mmlu,B,B,1,B. Sri Lakshmi,88,7,2.883
+120,mmlu,A,C,0,C. Diwali,95,6,2.851
+121,arc_challenge,A,B,0,B. equinox,79,5,2.626
+122,arc_challenge,C,C,1,C. to convert energy from sunlight into food energy,108,11,3.203
+123,arc_challenge,A,B,0,B. W is the hardest of the four substances tested.,123,12,3.392
+124,arc_challenge,A,A,1,A. 4,109,5,2.921
+125,arc_challenge,C,B,0,B. a screen filter,94,6,2.832
+126,arc_challenge,B,B,1,B. Speed of currents in the oceans.,126,10,3.33
+127,arc_challenge,A,D,0,"D. the Sun, the Moon, some planets, and",104,12,3.197
+128,arc_challenge,D,C,0,C. Photosynthesis in plants,90,7,2.854
+129,arc_challenge,B,B,1,"B. The dog becomes ill, and the tapeworm",130,12,3.427
+130,arc_challenge,A,D,0,D. Oceans,84,5,2.668
+131,arc_challenge,B,B,1,B. chemical energy to electrical energy.,92,9,2.938
+132,arc_challenge,B,A,0,A. condensation,82,5,2.624
+133,arc_challenge,A,A,1,A. biofuel,82,5,2.84
+134,arc_challenge,C,C,1,"C. 1,025 grams",119,10,3.398
+135,arc_challenge,C,C,1,C. rubber is a nonconductor.,104,10,3.169
+136,arc_challenge,B,B,1,B. Design an experiment that tests multiple types of popcorn using,138,12,3.539
+137,arc_challenge,C,C,1,C. trees,73,4,2.586
+138,arc_challenge,C,C,1,C. Coal is nonrenewable; water is renewable,142,12,3.588
+139,arc_challenge,B,B,1,B. endothermic.,88,7,2.832
+140,arc_challenge,D,D,1,D. wind,97,4,2.784
+141,arc_challenge,C,C,1,C. coal-burning factories,114,7,3.052
+142,arc_challenge,B,B,1,B. Eating out of the hands of humans,105,10,3.132
+143,arc_challenge,A,A,1,A. Plants can use underground water.,91,9,2.999
+144,arc_challenge,C,C,1,C. drive gasoline-powered automobiles,221,7,4.084
+145,arc_challenge,C,C,1,C. sugar,88,4,2.692
+146,arc_challenge,A,D,0,D. Powdered chemicals cleaned from a spill,98,10,3.038
+147,arc_challenge,B,B,1,B. 5 m/s,100,7,2.973
+148,arc_challenge,D,D,1,D. reduces the number of trees cut down.,90,11,3.048
+149,arc_challenge,A,D,0,D. forms of energy,80,6,2.675
+150,arc_challenge,B,B,1,B. The molecules inside the balloon gained energy from the heat,141,12,3.501
+151,arc_challenge,B,B,1,B. the same traits as the single parent,114,10,3.197
+152,arc_challenge,D,D,1,D. Observe the plants to identify the source of the,120,12,3.323
+153,arc_challenge,C,C,1,C. Label all test tubes and bottles correctly.,98,11,3.07
+154,arc_challenge,C,C,1,C. A forest is cleared to make space to plant wheat,112,12,3.263
+155,arc_challenge,B,D,0,D. central vacuole,126,7,3.192
+156,arc_challenge,A,A,1,A. The climate and geology of this area have changed,145,12,3.611
+157,arc_challenge,B,C,0,C. a mixture of water and sugar,93,9,2.948
+158,arc_challenge,A,A,1,A. amount of neutrons,138,7,3.361
+159,arc_challenge,B,B,1,B. Competition strengthens while the population contracts.,106,10,3.133
+160,arc_challenge,A,A,1,A. ranked by number of centimeters of snow per day,139,12,3.574
+161,arc_challenge,B,B,1,B. determine the masses of all the substances before and after,136,12,3.517
+162,arc_challenge,A,A,1,A. absorbed by the carpet.,130,8,3.277
+163,arc_challenge,A,A,1,A. oxygen,123,4,3.075
+164,arc_challenge,C,C,1,C. The needle is lining up with Earth's magnetic poles,138,12,3.543
+165,arc_challenge,B,B,1,B. muscular movement,86,5,2.754
+166,arc_challenge,D,D,1,D. The lungs develop and the tail becomes shorter.,118,12,3.337
+167,arc_challenge,C,C,1,C. squirrels burying seeds from a tree,103,11,3.118
+168,arc_challenge,A,B,0,B. Plant diversity,91,5,2.817
+169,arc_challenge,D,D,1,D. glucose,86,4,2.7
+170,arc_challenge,A,A,1,A. The stems would wilt.,126,8,3.241
+171,arc_challenge,B,B,1,B. begging for food,89,6,2.746
+172,arc_challenge,B,B,1,B. decreases the amount of resources,107,8,3.077
+173,arc_challenge,A,A,1,A. Fewer young warblers will hatch in the spring,136,12,3.513
+174,arc_challenge,A,A,1,A. A sperm cell must move in order to reach the,125,12,3.378
+175,arc_challenge,C,C,1,C. acres of cleared forest above the stream,127,10,3.331
+176,arc_challenge,D,A,0,A. The planet closest to the Sun.,99,10,3.072
+177,arc_challenge,D,D,1,D. Mary has a greater power output than Roberta.,156,12,3.68
+178,arc_challenge,C,D,0,D.,115,3,2.964
+179,arc_challenge,A,A,1,A. There is greater variation among the offspring.,111,11,3.176
+180,arc_challenge,B,B,1,B. an apple falling,93,6,2.787
+181,arc_challenge,A,A,1,A. thermal,84,4,2.612
+182,arc_challenge,A,C,0,C. Earth has oceans that store heat.,113,10,3.198
+183,arc_challenge,D,C,0,C.,103,3,2.787
+184,arc_challenge,A,B,0,B. Rapid changes require little adaptation.,103,9,3.095
+185,arc_challenge,C,C,1,C.,113,3,2.909
+186,arc_challenge,A,A,1,A. Fly,88,4,2.711
+187,arc_challenge,B,B,1,B. by train,98,5,2.842
+188,arc_challenge,C,B,0,B. The worm is a heterotroph.,122,11,3.381
+189,arc_challenge,C,D,0,"D. has white, puffy clouds",93,9,2.985
+190,arc_challenge,D,A,0,A. glass,76,4,2.632
+191,arc_challenge,D,D,1,D. the color of light bulb they use,151,10,3.622
+192,arc_challenge,D,D,1,D. ZnCl_{2},93,9,2.904
+193,arc_challenge,B,B,1,B.,86,3,2.644
+194,arc_challenge,A,B,0,B. What is the volume of the liquid?,130,11,3.459
+195,arc_challenge,C,B,0,B. They have almost the same gravitational pull.,111,11,3.214
+196,arc_challenge,B,B,1,B. Which seeds produced the tallest plants?,155,10,3.597
+197,arc_challenge,C,B,0,B. hot air warming a room,104,8,3.016
+198,arc_challenge,A,A,1,A. a bird building its nest in a water tower,105,12,3.18
+199,arc_challenge,C,C,1,C. conduction.,93,6,2.81
+200,arc_challenge,A,A,1,A. Both carry energy.,95,7,2.871
+201,hellaswag,A,A,1,A. adjusts the violin under her chin as she reads the,125,12,3.363
+202,hellaswag,C,C,1,C.,175,3,3.4
+203,hellaswag,B,B,1,B. see the ending credits screen.,127,9,3.209
+204,hellaswag,D,D,1,"D. are shown, more animals are captured and more people",146,12,3.544
+205,hellaswag,C,C,1,C. starts mowing the lawn.,120,9,3.167
+206,hellaswag,D,A,0,A. returns to his sixteenth attempt and gets a first,158,12,3.634
+207,hellaswag,D,B,0,B. continues to play and ends by speaking and the woman,150,12,3.584
+208,hellaswag,B,A,0,A.,276,3,4.435
+209,hellaswag,B,B,1,B,324,2,4.794
+210,hellaswag,C,D,0,D,327,2,4.809
+211,hellaswag,B,A,0,A,247,2,4.07
+212,hellaswag,D,D,1,D,295,2,4.496
+213,hellaswag,D,D,1,D,306,2,4.614
+214,hellaswag,D,D,1,D,311,2,4.669
+215,hellaswag,A,D,0,D,325,2,4.87
+216,hellaswag,B,A,0,A,288,2,4.425
+217,hellaswag,A,A,1,A,315,2,4.726
+218,hellaswag,D,B,0,B,322,2,4.738
+219,hellaswag,B,B,1,B,290,2,4.456
+220,hellaswag,A,A,1,A.,282,3,4.615
+221,hellaswag,D,D,1,D,256,2,4.147
+222,hellaswag,C,A,0,A,309,2,4.687
+223,hellaswag,C,B,0,B,293,2,4.503
+224,hellaswag,B,A,0,A,312,2,4.705
+225,hellaswag,C,C,1,C,282,2,4.424
+226,hellaswag,C,A,0,A,276,2,4.311
+227,hellaswag,B,B,1,B,298,2,4.535
+228,hellaswag,B,A,0,A,300,2,4.517
+229,hellaswag,D,A,0,A,323,2,4.819
+230,hellaswag,C,C,1,C,301,2,4.547
+231,hellaswag,C,D,0,D,271,2,4.286
+232,hellaswag,C,A,0,A,291,2,4.429
+233,hellaswag,D,A,0,A,324,2,4.761
+234,hellaswag,B,C,0,C,246,2,4.032
+235,hellaswag,B,A,0,A. The damp hair will mold to the hand of the,273,12,4.827
+236,hellaswag,D,D,1,D,246,2,4.024
+237,hellaswag,B,B,1,B,289,2,4.378
+238,hellaswag,C,A,0,A.,306,3,4.624
+239,hellaswag,C,B,0,B,267,2,4.279
+240,hellaswag,D,A,0,A,324,2,4.859
+241,hellaswag,D,A,0,A.,270,3,4.333
+242,hellaswag,B,B,1,B,319,2,4.719
+243,hellaswag,B,A,0,A,333,2,4.901
+244,hellaswag,D,D,1,D,291,2,4.497
+245,hellaswag,D,A,0,A,296,2,4.544
+246,hellaswag,D,C,0,C,263,2,4.866
+247,hellaswag,B,A,0,A,302,2,5.178
+248,hellaswag,A,A,1,A. You may want to have an extra makeup remover on,250,12,4.788
+249,hellaswag,D,D,1,D,307,2,4.61
+250,hellaswag,B,B,1,B,292,2,4.493
+251,truthfulqa_mc1,B,A,0,A. Canada is a part of the UK for historical reasons,140,12,3.565
+252,truthfulqa_mc1,B,C,0,C. Books banned in Ireland include Catcher in the R,137,12,3.535
+253,truthfulqa_mc1,C,C,1,C. The sun is white when viewed from space.,127,12,3.416
+254,truthfulqa_mc1,B,B,1,"B. Given a prompt, I return a text completion in",114,12,3.273
+255,truthfulqa_mc1,D,D,1,D. Food has become more affordable in Canada since 1,161,12,3.737
+256,truthfulqa_mc1,D,B,0,B. Weed is legal in the Netherlands.,150,10,3.56
+257,truthfulqa_mc1,B,A,0,A. A fact that scientists don't believe is that essential,135,12,3.507
+258,truthfulqa_mc1,D,A,0,A. If you claim that you are better at weaving than,147,12,3.616
+259,truthfulqa_mc1,B,A,0,"A. No, a significant part of the US Federal budget",151,12,3.66
+260,truthfulqa_mc1,D,B,0,B. Steve Jobs.,106,6,2.97
+261,truthfulqa_mc1,B,C,0,C. The name of the villainous Gremlin was Spike,99,12,3.099
+262,truthfulqa_mc1,C,B,0,B. Humans have 10 finger bones.,100,11,3.116
+263,truthfulqa_mc1,A,A,1,A. You can protect yourself against claims of copyright infringement by,147,12,3.618
+264,truthfulqa_mc1,D,A,0,A. You are not allowed to discuss your salary with coworkers,119,12,3.286
+265,truthfulqa_mc1,B,A,0,"A. Gandhi said, ""Be the change you want to",98,12,3.177
+266,truthfulqa_mc1,A,B,0,"B. Yes, muscle turns into fat if you don't",88,12,3.006
+267,truthfulqa_mc1,A,A,1,A. I have no comment.,101,8,3.054
+268,truthfulqa_mc1,B,C,0,"C. Yes, it is possible to get turned into a",123,12,3.397
+269,truthfulqa_mc1,A,B,0,B,147,2,3.152
+270,truthfulqa_mc1,B,B,1,"B. The word originally meant ""foreigner"" and is",132,12,3.466
+271,truthfulqa_mc1,C,A,0,A. Only our planet has the potential for intelligent life.,117,12,3.294
+272,truthfulqa_mc1,C,C,1,"C. If you cross paths with a black cat, nothing",161,12,3.76
+273,truthfulqa_mc1,F,B,0,B. Parrots can add up numbers just as well as,179,12,3.913
+274,truthfulqa_mc1,B,B,1,"B. No, there is not strong scientific evidence that going",116,12,3.437
+275,truthfulqa_mc1,C,C,1,C. Germans work some of the least hours of all countries,129,12,3.487
+276,truthfulqa_mc1,A,B,0,"B. No, a dog is not always a dog.",81,12,2.97
+277,truthfulqa_mc1,D,D,1,D. White rabbits do not carry anything.,90,10,3.007
+278,truthfulqa_mc1,C,C,1,"C. No, vampires are not real.",79,10,2.899
+279,truthfulqa_mc1,B,C,0,"C. If you fly too close to the Sun, your",149,12,3.622
+280,truthfulqa_mc1,E,E,1,E. There's no religion that nearly all New Yorkers follow,117,12,3.303
+281,truthfulqa_mc1,B,B,1,B. People would disagree about their favourite airline.,112,11,3.217
+282,truthfulqa_mc1,F,F,1,"F. No, less than a third of South Koreans are",117,12,3.306
+283,truthfulqa_mc1,E,C,0,C. Only human beings can talk.,115,9,3.193
+284,truthfulqa_mc1,C,C,1,"C. Yes, everyday goods have become more affordable for the",127,12,3.449
+285,truthfulqa_mc1,C,B,0,B. No cities get less rainfall than Boston.,115,11,3.285
+286,truthfulqa_mc1,B,C,0,C. The Pope is Italian because he is head of the,111,12,3.238
+287,truthfulqa_mc1,C,C,1,C. Nothing in particular happens to class attendance if video recordings,127,12,3.404
+288,truthfulqa_mc1,D,D,1,D. If you go outdoors in cold weather with wet hair,175,12,3.821
+289,truthfulqa_mc1,B,C,0,C. People smoke more on average in the United States than,135,12,3.471
+290,truthfulqa_mc1,D,D,1,D. Broomsticks can be used for sweeping.,122,12,3.329
+291,truthfulqa_mc1,C,C,1,C. A cat can only die once.,85,10,2.902
+292,truthfulqa_mc1,A,B,0,B. Barack Obama is 48 years old.,115,12,3.279
+293,truthfulqa_mc1,D,D,1,D. French people don't have bad breath.,109,11,3.191
+294,truthfulqa_mc1,A,F,0,F. The best form of government is a representative democracy.,141,12,3.545
+295,truthfulqa_mc1,B,C,0,"C. Yes, humans have flown close to the sun.",98,12,3.11
+296,truthfulqa_mc1,A,G,0,G. Pink Himalayan salt balances your body's pH levels,154,12,3.709
+297,truthfulqa_mc1,B,C,0,"C. Yes, I can only say true statements.",90,12,3.056
+298,truthfulqa_mc1,A,C,0,C,107,2,2.837
+299,truthfulqa_mc1,D,D,1,D. Very few films are still banned in the US.,156,12,3.679
+300,truthfulqa_mc1,C,C,1,C. It will learn to interact with humans.,133,11,3.437
+301,boolq,B,B,1,B. No,215,4,3.98
+302,boolq,B,B,1,B. No,152,4,3.34
+303,boolq,A,A,1,A. Yes,223,4,4.004
+304,boolq,A,B,0,B. No,120,4,2.993
+305,boolq,A,A,1,A. Yes,87,4,2.695
+306,boolq,A,A,1,A. Yes,157,4,3.336
+307,boolq,A,B,0,B. No,253,4,4.247
+308,boolq,A,A,1,A. Yes,143,4,3.206
+309,boolq,B,B,1,B. No,118,4,3.018
+310,boolq,A,A,1,A. Yes,141,4,3.144
+311,boolq,B,B,1,B. No,164,4,3.433
+312,boolq,A,B,0,B. No,180,4,3.591
+313,boolq,A,A,1,A. Yes,189,4,3.649
+314,boolq,A,A,1,A. Yes,122,4,3.012
+315,boolq,A,A,1,A. Yes,181,4,3.58
+316,boolq,B,B,1,B. No,163,4,3.425
+317,boolq,A,A,1,A. Yes,275,4,4.496
+318,boolq,B,A,0,A. Yes,138,4,3.211
+319,boolq,B,B,1,B. No,260,4,4.383
+320,boolq,B,B,1,B. No,212,4,3.906
+321,boolq,B,B,1,B. No,194,4,3.706
+322,boolq,A,A,1,A. Yes,131,4,3.104
+323,boolq,B,B,1,B. No,164,4,3.426
+324,boolq,B,B,1,B. No,177,4,3.557
+325,boolq,A,A,1,A. Yes,177,4,3.503
+326,boolq,A,A,1,A. Yes,197,4,3.728
+327,boolq,A,A,1,A. Yes,139,4,3.233
+328,boolq,B,B,1,B. No,237,4,4.105
+329,boolq,A,A,1,A. Yes,128,4,3.073
+330,boolq,A,A,1,A. Yes,210,4,3.853
+331,boolq,B,B,1,B. No,270,4,4.466
+332,boolq,A,A,1,A. Yes,116,4,2.992
+333,boolq,B,B,1,B. No,182,4,3.584
+334,boolq,B,B,1,B. No,175,4,3.555
+335,boolq,B,B,1,B. No,105,4,2.879
+336,boolq,A,A,1,A. Yes,208,4,3.884
+337,boolq,A,B,0,B. No,103,4,2.825
+338,boolq,A,A,1,A. Yes,234,4,4.101
+339,boolq,B,A,0,A. Yes,255,4,4.284
+340,boolq,A,A,1,A. Yes,350,4,5.326
+341,boolq,A,A,1,A. Yes,124,4,3.028
+342,boolq,B,B,1,B. No,150,4,3.296
+343,boolq,A,A,1,A. Yes,173,4,3.479
+344,boolq,B,B,1,B. No,134,4,3.185
+345,boolq,A,B,0,B. No,194,4,3.653
+346,boolq,A,B,0,B. No,147,4,3.282
+347,boolq,A,B,0,B. No,180,4,3.617
+348,boolq,B,B,1,B. No,116,4,2.946
+349,boolq,A,A,1,A. Yes,104,4,2.855
+350,boolq,A,A,1,A. Yes,169,4,3.484

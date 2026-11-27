@@ -1,0 +1,134 @@
+id,category,question,expected,model_answer,total_time_sec,tokens_generated,tokens_per_sec,correct_0_1_partial
+1,general_knowledge,What is the capital of Australia?,Canberra,"The capital of Australia is Canberra. It was selected as a compromise between rivals Sydney and Melbourne for the capital city and was purposefully located to be near the geographical center of the Australian continent. Canberra was purposefully built as a city from scratch, with construction starting in 1913 and it officially became the capital in 1927. The city was specifically designed by the architects Walter Burley Garden and Bertram Hillyer Gawler. Today, it houses the Parliament House, the official residence of the Governor-General, and the High Court of Australia, along with numerous government departments and diplomatic residences. Canberra is not only the seat of the Australian government but also a vibrant city with its own cultural institutions and parks.",81.185,167,3.11,1
+2,general_knowledge,Who wrote the play 'Romeo and Juliet'?,William Shakespeare,The play 'Romeo and Juliet' was written by William Shakespeare. It is one of his most famous tragedies and was first published around 1597. The story revolves around two young star-crossed lovers whose deaths ultimately reconcile their feuding families. The tale remains a popular theme in literature and has been adapted into countless other works across different media.,22.615,84,4.34,1
+3,general_knowledge,What is the largest planet in our solar system?,Jupiter,"The largest planet in our solar system is Jupiter. It is a gas giant and is significantly larger than the other planets in our solar system, with a diameter of over 11 times that of Earth. Jupiter'se great size and mass also contribute to its status as the heavyweight champion of our solar system.",25.249,67,3.27,1
+4,math,What is 17 multiplied by 23?,391,"To find the product of 17 multiplied by 23, you can perform a straightforward multiplication:
+
+```
+   17
+x  23
+_____
+   51   (17 x 3, which corresponds to the ones place in 23)
++34    (17 x 20, remember to shift one position to the left because you are multiplying by tens)
+_____
+  391
+```
+
+So, 17 multiplied by 23 equals 391.",36.683,119,3.52,0.5
+5,math,"If a train travels 60 km in 45 minutes, what is its speed in km/h?",80 km/h,"First, we need to convert the time from minutes to hours. Since there are 60 minutes in an hour, 45 minutes is equal to:
+
+45 minutes * (1 hour / 60 minutes) = 45/60 = 0.75 hours
+
+Now, we can calculate the speed by dividing the distance traveled by the time taken:
+
+Speed = Distance / Time
+             = 60 km / 0.75 hours
+             = 80 km/h
+
+So, the train's speed is 80 kilometers per hour.",43.221,134,3.77,0.5
+6,math,What is the square root of 144?,12,"The square root of 144 is 12. This is because 12 multiplied by itself (12 * 12) equals 144. The operation of finding a square root of a number essentially means finding a value that, when squared (multiplied by itself), gives the original number. Thus, since 12 * 12 is 144, the square root of 144 is 12.",29.831,98,3.65,1
+7,math,Solve for x: 3x + 7 = 22,x = 5,"To solve for x, follow these steps:
+
+1. Subtthyre 7 from both sides of the equation:
+
+3x + 7 - 7 = 22 - 7
+
+2. Simplify:
+
+3x = 15
+
+3. Divide both sides by 3:
+
+(3x) / 3 = 15 / 3
+
+4. Simplify:
+
+x = 5
+
+So, the solution is x = 5.",43.48,115,3.04,1
+8,reasoning,"A farmer has 17 sheep, and all but 9 die. How many sheep are left?",9,"There are 9 sheep left. The phrase ""all but 9"" means that 9 sheep survived while the others died. So, regardless of how many died, 9 sheep remain.",9.627,41,6.79,1
+9,reasoning,"If all Bloops are Razzles and all Razzles are Lazzles, are all Bloops definitely Lazzles? Answer yes or no and explain briefly.","Yes, by transitivity","Yes, all Bloops are definitely Lazzles. This is an application of the transitive property in logic. Since all Bloops are Razzles, and all Razzles are Lazzles, then all Bloops must be Lazzles. This transitive relationship means that the property of being a Lazzle is transferred from Razzles to Bloops through the common property of being a Razzle.",44.112,87,2.49,1
+10,reasoning,Tom is taller than Jerry. Jerry is taller than Spike. Who is the shortest?,Spike,"Based on the information provided:
+
+Tom > Jerry
+Jerry > Spike
+
+This means Spike is shorter than Jerry, and Jerry is shorter than Tom. Therefore, Spike is the shortest among the three.",23.642,53,3.16,1
+11,reasoning,A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?,$0.05,"Let's denote the cost of the ball as x dollars. According to the problem, the bat costs $1.00 more than the ball, so the cost of the bat is x + $1.00. The total cost for both the bat and the ball is $1.10.
+
+So we can set up the following equation:
+
+x (cost of the ball) + (x + $1.00) (cost of the bat) = $1.10
+
+Combining like terms, we get:
+
+2x + $1.00 = $1.10
+
+Now, subtract $1.00 from both sides to solve for 2x:
+
+2x = $1.10 - $1.00
+2x = $0.10
+
+Now, divide both sides by 2 to solve for x:
+
+x = $0.10 / 2
+x = $0.05
+
+So, the ball costs $0.05 (or 5 cents).",62.888,233,3.96,0.5
+12,coding,"Write a Python function that returns True if a number is prime, otherwise False.",correct is_prime function using loop up to sqrt(n),"Here's a Python function that determines if a given number is prime:
+
+```python
+def is_prime(number):
+    if number <= 1:
+        return False
+
+    for i in range(2, int(number ** 0 extraterrestrial intelligence):
+        if number % i == 0:
+            return False
+
+    return True
+```
+
+This function first checks if the number is less than or equal to 1. If so, it returns False because prime numbers are greater than 1.
+
+Then, it iterates through all numbers from 2 to the square root of the given number (inclusive). The square root range is used because a larger factor of the number would be a multiple of smaller factor that has already been checked.
+
+If the number is divisible by any of these values, the function returns False, indicating that the number is not prime.
+
+If the loop completes without finding any factors, the function returns True, indicating that the number is prime.
+
+You can test the function with some examples:
+
+```python
+print(is_prime(2))  # True
+print(isse_prime(4))  # False
+print(is_prime(17))  # True
+print(is_prime(100)) # False
+```
+
+Remember that this function considers 1 as not prime, which is the standard convention. If you want to consider 1 as prime, you should modify the function accordingly.",113.149,326,3.05,0
+13,coding,"What does the following code print?
+x = [1, 2, 3]
+print(x[-1])",3,"The code will print the last element of the list `x`, which is `3`. In Python, negative indexing starts from the end of the list, with `-1` referring to the last element. Therefore, `x[-1]` accesses the last item in the list.",14.525,58,5.34,1
+14,coding,Write a one-line Python list comprehension that returns squares of numbers from 1 to 5.,"[i**2 for i in range(1,6)]","squares = [x**2 for x in range(1, 6)]",12.253,18,3.58,1
+15,instruction_following,Reply with exactly the word 'PONG' and nothing else.,PONG,PONG,6.072,3,4.43,1
+16,instruction_following,"List exactly 3 colors, separated by commas, no extra text.","any 3 colors, comma separated, no extra commentary","red, blue, green",4.31,6,7.48,1
+17,language,"Translate 'Good morning, how are you?' into French.","Bonjour, comment allez-vous?","""Good morning, how are you?"" translates to ""Bonjour, comment allez-vous?"" in French.
+
+
+In French, greetings are very important, and ""Bonjour"" is the standard way to say ""Good morning."" The phrase ""comment allez-vous"" is a formal way of asking someone how they are doing. If you're asking someone you know well or if it'se more casual, you might instead say ""Comment ça va?"" or simply ""Ça va?"" which are both less formal but commonly used. The ""vous"" at the end of ""allez-vous"" indicates that it's being used as a polite form of address, often reserved for people you don't know well or to show respect.
+
+
+Here's how you would say both versions:
+
+- Formal: Bonjour, comment allez-vous?
+
+- Informal: Bonjour, ça va? or Ça va?",43.201,215,5.45,1
+18,language,Correct the grammar: 'She don't like going to the market.',She doesn't like going to the market.,"She doesn't like going to the market.
+
+
+Here, I corrected ""don't"" to ""doesn't"" to agree with the third-person singular subject ""she."" The rest of the sentence is grammatically correct. The verb ""like"" has been properly conjugated to ""likes"" to maintain subject-verb agreement, and the rest of the structure of the sentence follows standard English grammar rules.",18.914,89,5.83,1
+19,summarization,"Summarize in one sentence: 'The Industrial Revolution began in Britain in the 18th century and transformed manufacturing, transportation, and the economy through the introduction of machines and factories.'","one-sentence summary capturing Britain, 18th century, machines/factories transforming economy","The Industrial Revolution, originating in 18th-century Britain, mechanized manufacturing, revolutionized transportation, and drastically altered the economy through factories and machines.",11.721,41,5.79,1
+20,summarization,"In one word, what emotion does this sentence convey: 'I can't believe I won the lottery, this is the best day of my life!'",Happiness/Excitement/Joy,"Joyful
+
+The sentence conveys a strong sense of happiness and elation, which can be summarized with the word ""joyful."" The phrase ""can't believe I won the lottery"" indicates disbelief that such good fortune has occurred, and the exclamation ""this is the best day of my life!"" reinforces the overwhelmingly positive emotion associated with winning a significant prize. Joyful captures this essence of profound happiness and delight.",23.341,105,5.54,1

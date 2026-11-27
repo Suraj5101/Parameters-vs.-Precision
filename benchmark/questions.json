@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "category": "general_knowledge",
+    "question": "What is the capital of Australia?",
+    "expected": "Canberra"
+  },
+  {
+    "id": 2,
+    "category": "general_knowledge",
+    "question": "Who wrote the play 'Romeo and Juliet'?",
+    "expected": "William Shakespeare"
+  },
+  {
+    "id": 3,
+    "category": "general_knowledge",
+    "question": "What is the largest planet in our solar system?",
+    "expected": "Jupiter"
+  },
+  {
+    "id": 4,
+    "category": "math",
+    "question": "What is 17 multiplied by 23?",
+    "expected": "391"
+  },
+  {
+    "id": 5,
+    "category": "math",
+    "question": "If a train travels 60 km in 45 minutes, what is its speed in km/h?",
+    "expected": "80 km/h"
+  },
+  {
+    "id": 6,
+    "category": "math",
+    "question": "What is the square root of 144?",
+    "expected": "12"
+  },
+  {
+    "id": 7,
+    "category": "math",
+    "question": "Solve for x: 3x + 7 = 22",
+    "expected": "x = 5"
+  },
+  {
+    "id": 8,
+    "category": "reasoning",
+    "question": "A farmer has 17 sheep, and all but 9 die. How many sheep are left?",
+    "expected": "9"
+  },
+  {
+    "id": 9,
+    "category": "reasoning",
+    "question": "If all Bloops are Razzles and all Razzles are Lazzles, are all Bloops definitely Lazzles? Answer yes or no and explain briefly.",
+    "expected": "Yes, by transitivity"
+  },
+  {
+    "id": 10,
+    "category": "reasoning",
+    "question": "Tom is taller than Jerry. Jerry is taller than Spike. Who is the shortest?",
+    "expected": "Spike"
+  },
+  {
+    "id": 11,
+    "category": "reasoning",
+    "question": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?",
+    "expected": "$0.05"
+  },
+  {
+    "id": 12,
+    "category": "coding",
+    "question": "Write a Python function that returns True if a number is prime, otherwise False.",
+    "expected": "correct is_prime function using loop up to sqrt(n)"
+  },
+  {
+    "id": 13,
+    "category": "coding",
+    "question": "What does the following code print?\nx = [1, 2, 3]\nprint(x[-1])",
+    "expected": "3"
+  },
+  {
+    "id": 14,
+    "category": "coding",
+    "question": "Write a one-line Python list comprehension that returns squares of numbers from 1 to 5.",
+    "expected": "[i**2 for i in range(1,6)]"
+  },
+  {
+    "id": 15,
+    "category": "instruction_following",
+    "question": "Reply with exactly the word 'PONG' and nothing else.",
+    "expected": "PONG"
+  },
+  {
+    "id": 16,
+    "category": "instruction_following",
+    "question": "List exactly 3 colors, separated by commas, no extra text.",
+    "expected": "any 3 colors, comma separated, no extra commentary"
+  },
+  {
+    "id": 17,
+    "category": "language",
+    "question": "Translate 'Good morning, how are you?' into French.",
+    "expected": "Bonjour, comment allez-vous?"
+  },
+  {
+    "id": 18,
+    "category": "language",
+    "question": "Correct the grammar: 'She don't like going to the market.'",
+    "expected": "She doesn't like going to the market."
+  },
+  {
+    "id": 19,
+    "category": "summarization",
+    "question": "Summarize in one sentence: 'The Industrial Revolution began in Britain in the 18th century and transformed manufacturing, transportation, and the economy through the introduction of machines and factories.'",
+    "expected": "one-sentence summary capturing Britain, 18th century, machines/factories transforming economy"
+  },
+  {
+    "id": 20,
+    "category": "summarization",
+    "question": "In one word, what emotion does this sentence convey: 'I can't believe I won the lottery, this is the best day of my life!'",
+    "expected": "Happiness/Excitement/Joy"
+  }
+]

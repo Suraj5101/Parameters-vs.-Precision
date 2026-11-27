@@ -1,0 +1,101 @@
+﻿##### qwen2.5:3b-instruct-q4_K_M  2026-11-11T10:30:51
+[eval] qwen2.5:3b-instruct-q4_K_M: 0 to run (350 already done)
+[eval] done qwen2.5:3b-instruct-q4_K_M
+##### qwen2.5:3b-instruct-q8_0  2026-11-11T10:30:53
+[eval] qwen2.5:3b-instruct-q8_0: 0 to run (350 already done)
+[eval] done qwen2.5:3b-instruct-q8_0
+##### qwen2.5:3b-instruct-fp16  2026-11-11T10:30:55
+[eval] qwen2.5:3b-instruct-fp16: 0 to run (350 already done)
+[eval] done qwen2.5:3b-instruct-fp16
+##### qwen2.5:1.5b-instruct-q4_K_M  2026-11-11T10:30:56
+[eval] qwen2.5:1.5b-instruct-q4_K_M: 0 to run (350 already done)
+[eval] done qwen2.5:1.5b-instruct-q4_K_M
+##### qwen2.5:1.5b-instruct-q8_0  2026-11-11T10:30:58
+[eval] qwen2.5:1.5b-instruct-q8_0: 0 to run (350 already done)
+[eval] done qwen2.5:1.5b-instruct-q8_0
+##### qwen2.5:1.5b-instruct-fp16  2026-11-11T10:30:59
+[eval] qwen2.5:1.5b-instruct-fp16: 0 to run (350 already done)
+[eval] done qwen2.5:1.5b-instruct-fp16
+##### qwen2.5:7b-instruct-q4_K_M  2026-11-11T10:31:01
+[eval] qwen2.5:7b-instruct-q4_K_M: 0 to run (350 already done)
+[eval] done qwen2.5:7b-instruct-q4_K_M
+##### qwen2.5:7b-instruct-q3_K_M  2026-11-11T10:31:02
+[eval] qwen2.5:7b-instruct-q3_K_M: 0 to run (350 already done)
+[eval] done qwen2.5:7b-instruct-q3_K_M
+##### qwen2.5:7b-instruct-q2_K  2026-11-11T10:31:04
+[speed] probing qwen2.5:7b-instruct-q2_K ...
+[speed] {'model': 'qwen2.5:7b-instruct-q2_K', 'gen_tokens_per_sec': 5.87, 'gen_tps_runs': [5.81, 5.84, 5.95], 'prompt_eval_tokens_per_sec': 98.16, 'load_time_sec': 33.37, 'peak_runner_rss_mb': 3082.0}
+[eval] qwen2.5:7b-instruct-q2_K: 350 to run (0 already done)
+  25/350  running-acc=0.520  elapsed=4.0m
+  50/350  running-acc=0.620  elapsed=9.8m
+  75/350  running-acc=0.640  elapsed=15.2m
+  100/350  running-acc=0.620  elapsed=21.9m
+  125/350  running-acc=0.624  elapsed=26.9m
+  150/350  running-acc=0.667  elapsed=30.1m
+  175/350  running-acc=0.691  elapsed=33.6m
+  200/350  running-acc=0.710  elapsed=36.8m
+  225/350  running-acc=0.698  elapsed=45.4m
+  250/350  running-acc=0.708  elapsed=55.3m
+  275/350  running-acc=0.684  elapsed=59.4m
+  300/350  running-acc=0.680  elapsed=63.0m
+  325/350  running-acc=0.695  elapsed=68.8m
+  350/350  running-acc=0.700  elapsed=74.9m
+[eval] done qwen2.5:7b-instruct-q2_K
+##### llama3.2:3b  2026-11-11T11:48:28
+[speed] probing llama3.2:3b ...
+[speed] {'model': 'llama3.2:3b', 'gen_tokens_per_sec': 9.71, 'gen_tps_runs': [9.67, 9.7, 9.75], 'prompt_eval_tokens_per_sec': 177.58, 'load_time_sec': 21.19, 'peak_runner_rss_mb': 2270.9}
+[eval] llama3.2:3b: 350 to run (0 already done)
+  25/350  running-acc=0.520  elapsed=1.6m
+  50/350  running-acc=0.580  elapsed=3.8m
+  75/350  running-acc=0.627  elapsed=5.9m
+  100/350  running-acc=0.580  elapsed=8.4m
+  125/350  running-acc=0.584  elapsed=10.4m
+  150/350  running-acc=0.627  elapsed=11.9m
+  175/350  running-acc=0.646  elapsed=13.5m
+  200/350  running-acc=0.665  elapsed=15.5m
+  225/350  running-acc=0.662  elapsed=19.8m
+  250/350  running-acc=0.652  elapsed=23.8m
+  275/350  running-acc=0.618  elapsed=25.4m
+  300/350  running-acc=0.597  elapsed=27.0m
+  325/350  running-acc=0.615  elapsed=29.2m
+  350/350  running-acc=0.620  elapsed=31.5m
+[eval] done llama3.2:3b
+##### llama3.2:3b-instruct-q8_0  2026-11-11T12:21:34
+[speed] probing llama3.2:3b-instruct-q8_0 ...
+[speed] {'model': 'llama3.2:3b-instruct-q8_0', 'gen_tokens_per_sec': 6.29, 'gen_tps_runs': [6.27, 6.29, 6.31], 'prompt_eval_tokens_per_sec': 57.64, 'load_time_sec': 32.97, 'peak_runner_rss_mb': 3590.1}
+[eval] llama3.2:3b-instruct-q8_0: 350 to run (0 already done)
+  25/350  running-acc=0.480  elapsed=2.3m
+  50/350  running-acc=0.580  elapsed=5.4m
+  75/350  running-acc=0.600  elapsed=8.5m
+  100/350  running-acc=0.540  elapsed=12.8m
+  125/350  running-acc=0.560  elapsed=15.7m
+  150/350  running-acc=0.607  elapsed=17.9m
+  175/350  running-acc=0.634  elapsed=20.0m
+  200/350  running-acc=0.655  elapsed=22.0m
+  225/350  running-acc=0.649  elapsed=26.9m
+  250/350  running-acc=0.632  elapsed=32.6m
+  275/350  running-acc=0.596  elapsed=35.0m
+  300/350  running-acc=0.580  elapsed=37.2m
+  325/350  running-acc=0.600  elapsed=40.6m
+  350/350  running-acc=0.606  elapsed=44.0m
+[eval] done llama3.2:3b-instruct-q8_0
+##### llama3.2:3b-instruct-fp16  2026-11-11T13:08:01
+[speed] probing llama3.2:3b-instruct-fp16 ...
+[speed] {'model': 'llama3.2:3b-instruct-fp16', 'gen_tokens_per_sec': 3.22, 'gen_tps_runs': [3.17, 3.26, 3.23], 'prompt_eval_tokens_per_sec': 63.36, 'load_time_sec': 73.18, 'peak_runner_rss_mb': 6426.3}
+[eval] llama3.2:3b-instruct-fp16: 350 to run (0 already done)
+  25/350  running-acc=0.480  elapsed=2.2m
+  50/350  running-acc=0.560  elapsed=5.4m
+  75/350  running-acc=0.600  elapsed=8.4m
+  100/350  running-acc=0.540  elapsed=12.3m
+  125/350  running-acc=0.552  elapsed=15.3m
+  150/350  running-acc=0.600  elapsed=17.3m
+  175/350  running-acc=0.623  elapsed=19.4m
+  200/350  running-acc=0.650  elapsed=21.4m
+  225/350  running-acc=0.644  elapsed=26.5m
+  250/350  running-acc=0.628  elapsed=32.4m
+  275/350  running-acc=0.596  elapsed=34.9m
+  300/350  running-acc=0.577  elapsed=37.2m
+  325/350  running-acc=0.597  elapsed=40.8m
+  350/350  running-acc=0.603  elapsed=44.3m
+[eval] done llama3.2:3b-instruct-fp16
+QUEUE DONE 2026-11-11T13:56:40

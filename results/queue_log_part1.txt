@@ -1,0 +1,138 @@
+﻿##### qwen2.5:3b-instruct-q4_K_M  2026-11-10T13:05:24
+[speed] probing qwen2.5:3b-instruct-q4_K_M ...
+[speed] {'model': 'qwen2.5:3b-instruct-q4_K_M', 'gen_tokens_per_sec': 9.09, 'gen_tps_runs': [8.75, 9.25, 9.27], 'prompt_eval_tokens_per_sec': 153.1, 'load_time_sec': 3.13, 'peak_runner_rss_mb': 1993.5}
+[eval] qwen2.5:3b-instruct-q4_K_M: 350 to run (0 already done)
+  25/350  running-acc=0.720  elapsed=1.7m
+  50/350  running-acc=0.680  elapsed=4.1m
+  75/350  running-acc=0.653  elapsed=6.5m
+  100/350  running-acc=0.650  elapsed=9.5m
+  125/350  running-acc=0.648  elapsed=11.5m
+  150/350  running-acc=0.680  elapsed=13.1m
+  175/350  running-acc=0.703  elapsed=14.9m
+  200/350  running-acc=0.725  elapsed=16.4m
+  225/350  running-acc=0.742  elapsed=19.5m
+  250/350  running-acc=0.756  elapsed=23.0m
+  ERROR on q273: string index out of range
+  ERROR on q275: string index out of range
+  300/350  running-acc=0.710  elapsed=26.1m
+  325/350  running-acc=0.720  elapsed=28.2m
+  350/350  running-acc=0.720  elapsed=30.3m
+[eval] done qwen2.5:3b-instruct-q4_K_M
+##### qwen2.5:3b-instruct-q8_0  2026-11-10T13:37:00
+[speed] probing qwen2.5:3b-instruct-q8_0 ...
+[speed] {'model': 'qwen2.5:3b-instruct-q8_0', 'gen_tokens_per_sec': 6.56, 'gen_tps_runs': [6.55, 6.53, 6.6], 'prompt_eval_tokens_per_sec': 122.26, 'load_time_sec': 36.93, 'peak_runner_rss_mb': 3281.2}
+[eval] qwen2.5:3b-instruct-q8_0: 350 to run (0 already done)
+  25/350  running-acc=0.680  elapsed=2.1m
+  50/350  running-acc=0.660  elapsed=5.0m
+  75/350  running-acc=0.667  elapsed=7.7m
+  100/350  running-acc=0.660  elapsed=11.0m
+  125/350  running-acc=0.656  elapsed=13.5m
+  150/350  running-acc=0.700  elapsed=15.4m
+  175/350  running-acc=0.720  elapsed=17.3m
+  200/350  running-acc=0.730  elapsed=19.2m
+  225/350  running-acc=0.747  elapsed=23.4m
+  250/350  running-acc=0.756  elapsed=28.1m
+  275/350  running-acc=0.731  elapsed=30.3m
+  300/350  running-acc=0.717  elapsed=32.4m
+  325/350  running-acc=0.726  elapsed=35.4m
+  350/350  running-acc=0.723  elapsed=38.5m
+[eval] done qwen2.5:3b-instruct-q8_0
+##### qwen2.5:3b-instruct-fp16  2026-11-10T14:17:46
+[speed] probing qwen2.5:3b-instruct-fp16 ...
+[speed] {'model': 'qwen2.5:3b-instruct-fp16', 'gen_tokens_per_sec': 3.04, 'gen_tps_runs': [3.02, 3.01, 3.1], 'prompt_eval_tokens_per_sec': 68.1, 'load_time_sec': 66.58, 'peak_runner_rss_mb': 6033.3}
+[eval] qwen2.5:3b-instruct-fp16: 350 to run (0 already done)
+  25/350  running-acc=0.680  elapsed=2.7m
+  50/350  running-acc=0.680  elapsed=6.5m
+  75/350  running-acc=0.680  elapsed=10.0m
+  100/350  running-acc=0.670  elapsed=14.2m
+  125/350  running-acc=0.664  elapsed=16.8m
+  150/350  running-acc=0.707  elapsed=18.7m
+  175/350  running-acc=0.726  elapsed=20.8m
+  200/350  running-acc=0.735  elapsed=22.7m
+  225/350  running-acc=0.751  elapsed=26.9m
+  250/350  running-acc=0.760  elapsed=31.7m
+  275/350  running-acc=0.735  elapsed=33.9m
+  300/350  running-acc=0.720  elapsed=36.0m
+  325/350  running-acc=0.729  elapsed=39.0m
+  350/350  running-acc=0.726  elapsed=42.1m
+[eval] done qwen2.5:3b-instruct-fp16
+##### qwen2.5:1.5b-instruct-q4_K_M  2026-11-10T15:04:09
+[speed] probing qwen2.5:1.5b-instruct-q4_K_M ...
+[speed] {'model': 'qwen2.5:1.5b-instruct-q4_K_M', 'gen_tokens_per_sec': 15.77, 'gen_tps_runs': [15.59, 14.52, 17.2], 'prompt_eval_tokens_per_sec': 342.07, 'load_time_sec': 12.28, 'peak_runner_rss_mb': 1071.5}
+[eval] qwen2.5:1.5b-instruct-q4_K_M: 350 to run (0 already done)
+  25/350  running-acc=0.600  elapsed=1.4m
+  50/350  running-acc=0.600  elapsed=2.9m
+  75/350  running-acc=0.600  elapsed=4.4m
+  100/350  running-acc=0.550  elapsed=6.0m
+  125/350  running-acc=0.536  elapsed=7.5m
+  150/350  running-acc=0.573  elapsed=8.7m
+  175/350  running-acc=0.617  elapsed=10.1m
+  200/350  running-acc=0.610  elapsed=11.4m
+  225/350  running-acc=0.604  elapsed=13.1m
+  250/350  running-acc=0.580  elapsed=15.0m
+  275/350  running-acc=0.560  elapsed=16.4m
+  300/350  running-acc=0.557  elapsed=17.8m
+  325/350  running-acc=0.578  elapsed=19.3m
+  350/350  running-acc=0.594  elapsed=20.8m
+[eval] done qwen2.5:1.5b-instruct-q4_K_M
+##### qwen2.5:1.5b-instruct-q8_0  2026-11-10T15:25:56
+[speed] probing qwen2.5:1.5b-instruct-q8_0 ...
+[speed] {'model': 'qwen2.5:1.5b-instruct-q8_0', 'gen_tokens_per_sec': 13.39, 'gen_tps_runs': [13.71, 13.18, 13.28], 'prompt_eval_tokens_per_sec': 250.5, 'load_time_sec': 20.87, 'peak_runner_rss_mb': 1696.6}
+[eval] qwen2.5:1.5b-instruct-q8_0: 350 to run (0 already done)
+  25/350  running-acc=0.680  elapsed=1.6m
+  50/350  running-acc=0.660  elapsed=3.5m
+  75/350  running-acc=0.640  elapsed=5.3m
+  100/350  running-acc=0.590  elapsed=7.4m
+  125/350  running-acc=0.576  elapsed=9.2m
+  150/350  running-acc=0.613  elapsed=10.7m
+  175/350  running-acc=0.651  elapsed=12.2m
+  200/350  running-acc=0.650  elapsed=13.7m
+  225/350  running-acc=0.644  elapsed=16.1m
+  250/350  running-acc=0.620  elapsed=18.7m
+  275/350  running-acc=0.593  elapsed=20.3m
+  300/350  running-acc=0.587  elapsed=21.8m
+  325/350  running-acc=0.612  elapsed=23.7m
+  350/350  running-acc=0.626  elapsed=25.6m
+[eval] done qwen2.5:1.5b-instruct-q8_0
+##### qwen2.5:1.5b-instruct-fp16  2026-11-10T15:52:54
+[speed] probing qwen2.5:1.5b-instruct-fp16 ...
+[speed] {'model': 'qwen2.5:1.5b-instruct-fp16', 'gen_tokens_per_sec': 7.25, 'gen_tps_runs': [7.26, 7.23, 7.25], 'prompt_eval_tokens_per_sec': 152.99, 'load_time_sec': 54.04, 'peak_runner_rss_mb': 3077.0}
+[eval] qwen2.5:1.5b-instruct-fp16: 350 to run (0 already done)
+  25/350  running-acc=0.640  elapsed=1.6m
+  50/350  running-acc=0.640  elapsed=3.8m
+  75/350  running-acc=0.627  elapsed=5.8m
+  100/350  running-acc=0.580  elapsed=8.0m
+  125/350  running-acc=0.568  elapsed=9.9m
+  150/350  running-acc=0.600  elapsed=11.6m
+  175/350  running-acc=0.640  elapsed=13.3m
+  200/350  running-acc=0.640  elapsed=15.0m
+  225/350  running-acc=0.636  elapsed=17.3m
+  250/350  running-acc=0.612  elapsed=20.0m
+  275/350  running-acc=0.585  elapsed=21.7m
+  300/350  running-acc=0.580  elapsed=23.5m
+  325/350  running-acc=0.606  elapsed=25.4m
+  350/350  running-acc=0.620  elapsed=27.3m
+[eval] done qwen2.5:1.5b-instruct-fp16
+##### qwen2.5:7b-instruct-q4_K_M  2026-11-10T16:22:38
+[speed] probing qwen2.5:7b-instruct-q4_K_M ...
+[speed] {'model': 'qwen2.5:7b-instruct-q4_K_M', 'gen_tokens_per_sec': 4.33, 'gen_tps_runs': [4.31, 4.32, 4.34], 'prompt_eval_tokens_per_sec': 71.08, 'load_time_sec': 60.07, 'peak_runner_rss_mb': 4672.0}
+[eval] qwen2.5:7b-instruct-q4_K_M: 350 to run (0 already done)
+  25/350  running-acc=0.760  elapsed=2.7m
+  50/350  running-acc=0.800  elapsed=6.6m
+  75/350  running-acc=0.800  elapsed=10.1m
+  100/350  running-acc=0.750  elapsed=14.7m
+  125/350  running-acc=0.752  elapsed=18.1m
+  150/350  running-acc=0.780  elapsed=20.4m
+  175/350  running-acc=0.806  elapsed=23.1m
+  200/350  running-acc=0.820  elapsed=25.4m
+  225/350  running-acc=0.813  elapsed=31.1m
+  250/350  running-acc=0.816  elapsed=37.7m
+  275/350  running-acc=0.778  elapsed=40.6m
+  300/350  running-acc=0.767  elapsed=43.2m
+  325/350  running-acc=0.778  elapsed=47.3m
+  350/350  running-acc=0.780  elapsed=51.3m
+[eval] done qwen2.5:7b-instruct-q4_K_M
+##### qwen2.5:7b-instruct-q3_K_M  2026-11-10T17:17:17
+[speed] probing qwen2.5:7b-instruct-q3_K_M ...
+[speed] {'model': 'qwen2.5:7b-instruct-q3_K_M', 'gen_tokens_per_sec': 4.91, 'gen_tps_runs': [4.95, 4.91, 4.88], 'prompt_eval_tokens_per_sec': 93.78, 'load_time_sec': 42.8, 'peak_runner_rss_mb': 3838.9}
+[eval] qwen2.5:7b-instruct-q3_K_M: 350 to run (0 already done)

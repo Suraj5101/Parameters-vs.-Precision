@@ -1,0 +1,41 @@
+﻿##### qwen2.5:3b-instruct-q4_K_M  2026-11-10T23:32:59
+[eval] qwen2.5:3b-instruct-q4_K_M: 2 to run (348 already done)
+  2/2  running-acc=0.000  elapsed=0.8m
+[eval] done qwen2.5:3b-instruct-q4_K_M
+##### qwen2.5:3b-instruct-q8_0  2026-11-10T23:33:50
+[eval] qwen2.5:3b-instruct-q8_0: 0 to run (350 already done)
+[eval] done qwen2.5:3b-instruct-q8_0
+##### qwen2.5:3b-instruct-fp16  2026-11-10T23:33:51
+[eval] qwen2.5:3b-instruct-fp16: 0 to run (350 already done)
+[eval] done qwen2.5:3b-instruct-fp16
+##### qwen2.5:1.5b-instruct-q4_K_M  2026-11-10T23:33:52
+[eval] qwen2.5:1.5b-instruct-q4_K_M: 0 to run (350 already done)
+[eval] done qwen2.5:1.5b-instruct-q4_K_M
+##### qwen2.5:1.5b-instruct-q8_0  2026-11-10T23:33:53
+[eval] qwen2.5:1.5b-instruct-q8_0: 0 to run (350 already done)
+[eval] done qwen2.5:1.5b-instruct-q8_0
+##### qwen2.5:1.5b-instruct-fp16  2026-11-10T23:33:54
+[eval] qwen2.5:1.5b-instruct-fp16: 0 to run (350 already done)
+[eval] done qwen2.5:1.5b-instruct-fp16
+##### qwen2.5:7b-instruct-q4_K_M  2026-11-10T23:33:55
+[eval] qwen2.5:7b-instruct-q4_K_M: 0 to run (350 already done)
+[eval] done qwen2.5:7b-instruct-q4_K_M
+##### qwen2.5:7b-instruct-q3_K_M  2026-11-10T23:33:55
+[eval] qwen2.5:7b-instruct-q3_K_M: 345 to run (5 already done)
+  25/345  running-acc=0.680  elapsed=6.2m
+  50/345  running-acc=0.720  elapsed=13.5m
+  75/345  running-acc=0.747  elapsed=18.2m
+  100/345  running-acc=0.700  elapsed=26.4m
+  125/345  running-acc=0.736  elapsed=30.2m
+  150/345  running-acc=0.767  elapsed=33.6m
+  175/345  running-acc=0.794  elapsed=37.3m
+  200/345  running-acc=0.810  elapsed=40.8m
+  225/345  running-acc=0.818  elapsed=53.0m
+  250/345  running-acc=0.820  elapsed=65.0m
+  275/345  running-acc=0.782  elapsed=70.2m
+  300/345  running-acc=0.767  elapsed=76.0m
+  325/345  running-acc=0.772  elapsed=84.4m
+  345/345  running-acc=0.771  elapsed=91.1m
+[eval] done qwen2.5:7b-instruct-q3_K_M
+##### qwen2.5:7b-instruct-q2_K  2026-11-11T01:05:04
+[speed] probing qwen2.5:7b-instruct-q2_K ...

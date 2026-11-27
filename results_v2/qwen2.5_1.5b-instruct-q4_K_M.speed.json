@@ -1,0 +1,12 @@
+{
+  "model": "qwen2.5:1.5b-instruct-q4_K_M",
+  "gen_tokens_per_sec": 15.77,
+  "gen_tps_runs": [
+    15.59,
+    14.52,
+    17.2
+  ],
+  "prompt_eval_tokens_per_sec": 342.07,
+  "load_time_sec": 12.28,
+  "peak_runner_rss_mb": 1071.5
+}
