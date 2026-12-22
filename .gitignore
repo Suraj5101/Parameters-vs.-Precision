@@ -3,3 +3,12 @@ __pycache__/
 *.pyc
 .claude/
 benchmark/.fetch_cache.json
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.toc
+paper/*.synctex.gz

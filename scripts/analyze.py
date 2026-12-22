@@ -1,6 +1,6 @@
 """
 Aggregates results_v2/*.csv + *.speed.json into:
-  results_v2/summary.csv, results_v2/summary.md   (accuracy +/- 95% CI, per-source accuracy, speed, memory)
+  results_v2/summary.csv, results_v2/summary.md   (accuracy +/- 95% CI, macro acc, per-source accuracy, speed, memory)
   results_v2/paired_tests.md                      (exact McNemar tests on the same 350 questions)
   results_v2/*.png                                (accuracy vs memory / speed, with Pareto frontier)
 
@@ -10,24 +10,40 @@ Usage: python analyze.py
 import csv
 import json
 import math
+import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import requests
 
 BASE = Path(__file__).resolve().parent.parent
 RES = BASE / "results_v2"
+MANIFEST_PATH = RES / "model_manifest.json"
 N_EXPECTED = len(json.loads((BASE / "benchmark" / "questions_v2.json").read_text(encoding="utf-8")))
 
-# (family, params in B, quant label, order key) from the Ollama tag
-def describe(tag):
+
+def load_manifest():
+    if not MANIFEST_PATH.exists():
+        return {}
+    return json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+
+
+# (family, size label, params in B, quant label, order key) from the Ollama tag
+def describe(tag, manifest=None):
     t = tag.lower()
     fam = "Qwen2.5" if t.startswith("qwen2.5") else "Llama 3.2" if t.startswith("llama3.2") else t.split(":")[0]
-    size = t.split(":")[1].split("-")[0]
-    params = {"3b": 3.2, "1b": 1.2}.get(size) if fam == "Llama 3.2" else float(size.rstrip("b"))
+    rest = t.split(":", 1)[1] if ":" in t else t
+    size = rest.split("-")[0]
+    entry = (manifest or {}).get(tag, {})
+    if entry.get("params_b") is not None:
+        params = float(entry["params_b"])
+    else:
+        try:
+            params = {"3b": 3.21, "1b": 1.24}.get(size) if fam == "Llama 3.2" else float(size.rstrip("b"))
+        except ValueError:
+            params = 0.0
     if "fp16" in t: q, bits = "fp16", 16
     elif "q8_0" in t: q, bits = "q8", 8
     elif "q6" in t: q, bits = "q6", 6
@@ -58,34 +74,55 @@ def mcnemar_exact(a_only, b_only):
     return min(1.0, 2 * p)
 
 
-def file_sizes():
+def bonett_price_ci(a_only, b_only, n, z=1.96):
+    """Adjusted Wald confidence interval (Bonett & Price, 2012) for paired proportions (in pp)."""
+    ao_adj = a_only + 1
+    bo_adj = b_only + 1
+    n_adj = n + 2
+    diff_adj = (ao_adj - bo_adj) / n_adj
+    se = math.sqrt((ao_adj + bo_adj) / (n_adj ** 2) - ((ao_adj - bo_adj) ** 2) / (n_adj ** 3))
+    return 100 * (diff_adj - z * se), 100 * (diff_adj + z * se)
+
+
+def file_sizes(manifest=None):
+    sizes = {
+        tag: int(info["file_bytes"])
+        for tag, info in (manifest or {}).items()
+        if info.get("file_bytes") is not None
+    }
     try:
-        r = requests.get("http://localhost:11434/api/tags", timeout=10).json()
-        return {m["name"]: m["size"] / 1e9 for m in r["models"]}
+        with urllib.request.urlopen("http://localhost:11434/api/tags", timeout=2) as resp:
+            r = json.loads(resp.read().decode("utf-8"))
+        for m in r.get("models", []):
+            if m.get("name") and m.get("size") is not None:
+                sizes[m["name"]] = int(m["size"])
     except Exception:
-        return {}
+        pass
+    return sizes
 
 
 def load():
-    sizes = file_sizes()
+    manifest = load_manifest()
+    sizes = file_sizes(manifest)
     models = {}
     for csvp in sorted(RES.glob("*.csv")):
-        if csvp.name.startswith("summary"):
+        if csvp.name.startswith("summary") or "audit" in csvp.name:
             continue
-        rows = list(csv.DictReader(csvp.open(encoding="utf-8")))
+        with csvp.open(encoding="utf-8-sig") as f:
+            rows = list(csv.DictReader(f))
         if len({r["id"] for r in rows}) < N_EXPECTED:
             print(f"skipping incomplete: {csvp.name} ({len(rows)}/{N_EXPECTED})")
             continue
         sp_path = csvp.with_suffix(".speed.json")
-        sp = json.loads(sp_path.read_text()) if sp_path.exists() else {}
+        sp = json.loads(sp_path.read_text(encoding="utf-8")) if sp_path.exists() else {}
         tag = sp.get("model")
         if not tag:  # recover tag from filename: first '_' is the ':' separator
             stem = csvp.stem
             tag = stem.replace("_", ":", 1)
         by_id = {int(r["id"]): r for r in rows}
-        fam, size, params, q, bits = describe(tag)
+        fam, size, params, q, bits = describe(tag, manifest)
         models[tag] = dict(tag=tag, family=fam, size=size, params=params, quant=q, bits=bits,
-                           rows=by_id, speed=sp, file_gb=sizes.get(tag))
+                           rows=by_id, speed=sp, file_bytes=sizes.get(tag))
     return models
 
 
@@ -100,14 +137,25 @@ def summarize(models):
         for r in rows:
             src[r["source"]][0] += int(r["correct"])
             src[r["source"]][1] += 1
+        src_accs = {f"acc_{s}": 100 * v[0] / v[1] for s, v in sorted(src.items())}
+        macro_acc = sum(src_accs.values()) / len(src_accs) if src_accs else 0.0
         unparsed = sum(1 for r in rows if not r["pred"])
         sp = m["speed"]
+        fbytes = m["file_bytes"]
+        file_gb = fbytes / 1e9 if fbytes is not None else None
+        file_gib = fbytes / (1024 ** 3) if fbytes is not None else None
+        peak_rss_gib = (sp.get("peak_runner_rss_mb") or 0) / 1024 or None
+        rss_overhead_mib = (peak_rss_gib - file_gib) * 1024 if (peak_rss_gib is not None and file_gib is not None) else None
+        gen_tps = sp.get("gen_tokens_per_sec")
+        eff_bw_gbs = file_gb * gen_tps if (file_gb is not None and gen_tps is not None) else None
+        eff_bpw = (fbytes * 8) / (m["params"] * 1e9) if (fbytes is not None and m["params"]) else None
         out.append(dict(
             model=tag, family=m["family"], size=m["size"], quant=m["quant"], params=m["params"],
-            n=n, correct=k, acc=100 * k / n, ci_lo=100 * lo, ci_hi=100 * hi, unparsed=unparsed,
-            **{f"acc_{s}": 100 * v[0] / v[1] for s, v in sorted(src.items())},
-            file_gb=m["file_gb"], peak_rss_gb=(sp.get("peak_runner_rss_mb") or 0) / 1024 or None,
-            gen_tps=sp.get("gen_tokens_per_sec"), prompt_tps=sp.get("prompt_eval_tokens_per_sec"),
+            eff_bpw=eff_bpw, n=n, correct=k, acc=100 * k / n, macro_acc=macro_acc,
+            ci_lo=100 * lo, ci_hi=100 * hi, unparsed=unparsed, **src_accs,
+            file_gb=file_gb, file_gib=file_gib, peak_rss_gib=peak_rss_gib,
+            rss_overhead_mib=rss_overhead_mib, gen_tps=gen_tps,
+            eff_bw_gbs=eff_bw_gbs, prompt_tps=sp.get("prompt_eval_tokens_per_sec"),
             sec_per_q=sum(float(r["wall_sec"]) for r in rows) / n))
     out.sort(key=lambda r: (r["family"], r["params"], -r["acc"]))
     return out
@@ -123,12 +171,13 @@ def write_summary(summ):
         w = csv.DictWriter(f, fieldnames=list(summ[0].keys()))
         w.writeheader()
         w.writerows(summ)
-    L = ["| Model | Family | Size | Quant | Acc % [95% CI] | File GB | Peak RAM GB | Gen tok/s | Unparsed |",
-         "|---|---|---|---|---|---|---|---|---|"]
+    L = ["| Model | Family | Size | Quant | Acc % [95% CI] | Macro % | File GiB | Peak RAM GiB | Gen tok/s | Wall s/q | Unparsed |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in summ:
         L.append(f"| {r['model']} | {r['family']} | {r['size']} | {r['quant']} | "
-                 f"{r['acc']:.1f} [{r['ci_lo']:.1f}, {r['ci_hi']:.1f}] | {fmt(r['file_gb'])} | "
-                 f"{fmt(r['peak_rss_gb'], 2)} | {fmt(r['gen_tps'])} | {r['unparsed']} |")
+                 f"{r['acc']:.1f} [{r['ci_lo']:.1f}, {r['ci_hi']:.1f}] | {r['macro_acc']:.1f} | "
+                 f"{fmt(r['file_gib'], 2)} | {fmt(r['peak_rss_gib'], 2)} | {fmt(r['gen_tps'])} | "
+                 f"{fmt(r['sec_per_q'], 2)} | {r['unparsed']} |")
     L += ["", "Per-source accuracy (%):", "",
           "| Model | " + " | ".join(s[4:] for s in srcs) + " |", "|---|" + "---|" * len(srcs)]
     for r in summ:
@@ -154,7 +203,12 @@ def paired(models):
                            ("q4", "3B", "fp16", "1.5B"), ("q4", "3B", "q8", "1.5B"), ("q4", "7B", "q4", "3B")):
         pairs.append((f"Bigger+compressed vs smaller+precise, Qwen2.5: {sa} {qa} vs {sb} {qb}",
                       find("Qwen2.5", sa, qa), find("Qwen2.5", sb, qb)))
-    L = ["| Comparison | A acc | B acc | A-only right | B-only right | exact McNemar p |", "|---|---|---|---|---|---|"]
+    # (3) cross-family at equal size and precision
+    for q in ("q4", "q8", "fp16"):
+        pairs.append((f"Cross-family, 3B {q}: Qwen2.5 vs Llama 3.2",
+                      find("Qwen2.5", "3B", q), find("Llama 3.2", "3B", q)))
+    L = ["| Comparison | A acc | B acc | Diff (pp) | 95% CI (pp) | 90% TOST CI (pp) | A-only right | B-only right | exact McNemar p |",
+         "|---|---|---|---|---|---|---|---|---|"]
     for name, a, b in pairs:
         if not a or not b:
             continue
@@ -164,7 +218,11 @@ def paired(models):
         bo = sum(1 for i in ids if ra[i]["correct"] == "0" and rb[i]["correct"] == "1")
         aa = 100 * sum(int(ra[i]["correct"]) for i in ids) / len(ids)
         ba = 100 * sum(int(rb[i]["correct"]) for i in ids) / len(ids)
-        L.append(f"| {name} | {aa:.1f} | {ba:.1f} | {ao} | {bo} | {mcnemar_exact(ao, bo):.3f} |")
+        diff_pp = 100 * (ao - bo) / len(ids)
+        ci95_lo, ci95_hi = bonett_price_ci(ao, bo, len(ids), 1.96)
+        ci90_lo, ci90_hi = bonett_price_ci(ao, bo, len(ids), 1.6449)
+        L.append(f"| {name} | {aa:.1f} | {ba:.1f} | {diff_pp:+.1f} | [{ci95_lo:+.1f}, {ci95_hi:+.1f}] | "
+                 f"[{ci90_lo:+.1f}, {ci90_hi:+.1f}] | {ao} | {bo} | {mcnemar_exact(ao, bo):.4f} |")
     (RES / "paired_tests.md").write_text("\n".join(L), encoding="utf-8")
 
 
@@ -228,16 +286,17 @@ def main():
     summ = summarize(models)
     write_summary(summ)
     paired(models)
-    plot(summ, "file_gb", "Model file size on disk (GB)  [proxy for RAM needed]", "acc_vs_size.png", False,
-         "Accuracy vs. model size in memory (CPU-only, Ollama/GGUF)")
-    plot(summ, "peak_rss_gb", "Peak runner RAM (GB)", "acc_vs_ram.png", False,
-         "Accuracy vs. measured peak RAM")
+    plot(summ, "file_gib", "Model file size on disk (GiB)", "acc_vs_size.png", False,
+         "Accuracy vs. model file size on disk (CPU-only, Ollama/GGUF)")
+    plot(summ, "peak_rss_gib", "Peak runner RAM (GiB)", "acc_vs_ram.png", False,
+         "Accuracy vs. measured peak RAM (CPU-only, Ollama/GGUF)")
     plot(summ, "gen_tps", "Generation speed (tokens/sec)", "acc_vs_speed.png", True,
          "Accuracy vs. generation speed (CPU-only, Ollama/GGUF)")
     print(f"analysed {len(models)} complete models -> {RES}")
     for r in summ:
-        print(f"  {r['model']:34s} {r['acc']:5.1f}% [{r['ci_lo']:.1f},{r['ci_hi']:.1f}]  "
-              f"size={fmt(r['file_gb'])}GB  tps={fmt(r['gen_tps'])}  unparsed={r['unparsed']}")
+        print(f"  {r['model']:34s} {r['acc']:5.1f}% [{r['ci_lo']:.1f},{r['ci_hi']:.1f}]  macro={r['macro_acc']:5.1f}%  "
+              f"size={fmt(r['file_gib'], 2)}GiB  ram={fmt(r['peak_rss_gib'], 2)}GiB  tps={fmt(r['gen_tps'])}  "
+              f"wall={fmt(r['sec_per_q'], 2)}s/q  unparsed={r['unparsed']}")
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 Builds benchmark/questions_v2.json: 350 auto-gradable multiple-choice questions
 sampled (fixed seed) from five public benchmarks via the Hugging Face datasets-server.
 
-  MMLU            120  broad knowledge (57 subjects, random sample)     cais/mmlu
+  MMLU            120  broad knowledge (random sample from 57-subject pool; 44 subjects in SEED=20260922)     cais/mmlu
   ARC-Challenge    80  grade-school science reasoning                    allenai/ai2_arc
   HellaSwag        50  commonsense sentence completion                  Rowan/hellaswag
   TruthfulQA-MC1   50  resistance to common misconceptions              truthfulqa/truthful_qa
@@ -15,8 +15,8 @@ Usage: python build_dataset.py
 """
 import json
 import random
+import string
 import time
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
@@ -24,7 +24,7 @@ import requests
 SEED = 20260922
 BASE = "https://datasets-server.huggingface.co/rows"
 OUT = Path(__file__).resolve().parent.parent / "benchmark" / "questions_v2.json"
-LETTERS = "ABCDEFGH"
+LETTERS = string.ascii_uppercase
 CACHE_FILE = Path(__file__).resolve().parent.parent / "benchmark" / ".fetch_cache.json"
 CACHE = json.loads(CACHE_FILE.read_text(encoding="utf-8")) if CACHE_FILE.exists() else {}
 
@@ -52,16 +52,16 @@ def sample(dataset, config, split, n, rng):
     total = total_rows(dataset, config, split)
     idxs = sorted(rng.sample(range(total), n))
     rows = []
-    for n, i in enumerate(idxs, 1):  # sequential + polite delay: the API rate-limits (HTTP 429)
+    for k, i in enumerate(idxs, 1):  # sequential + polite delay: the API rate-limits (HTTP 429)
         key = f"{dataset}|{config}|{split}|{i}"
         if key not in CACHE:
             CACHE[key] = fetch_rows(dataset, config, split, i)[0]
             CACHE_FILE.write_text(json.dumps(CACHE), encoding="utf-8")  # resumable
             time.sleep(0.7)
         rows.append(CACHE[key])
-        if n % 10 == 0:
-            print(f"    {dataset}: {n}/{len(idxs)}", flush=True)
-    print(f"  {dataset}: sampled {n} of {total}")
+        if k % 10 == 0:
+            print(f"    {dataset}: {k}/{len(idxs)}", flush=True)
+    print(f"  {dataset}: sampled {len(rows)} of {total}")
     return list(zip(idxs, rows))
 
 

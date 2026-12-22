@@ -1,0 +1,62 @@
+{
+  "qwen2.5:1.5b-instruct-q4_K_M": {
+    "file_bytes": 986061892,
+    "params_b": 1.54,
+    "gguf_type": "Q4_K_M"
+  },
+  "qwen2.5:1.5b-instruct-q8_0": {
+    "file_bytes": 1646586434,
+    "params_b": 1.54,
+    "gguf_type": "Q8_0"
+  },
+  "qwen2.5:1.5b-instruct-fp16": {
+    "file_bytes": 3093682753,
+    "params_b": 1.54,
+    "gguf_type": "F16"
+  },
+  "qwen2.5:3b-instruct-q4_K_M": {
+    "file_bytes": 1929912432,
+    "params_b": 3.09,
+    "gguf_type": "Q4_K_M"
+  },
+  "qwen2.5:3b-instruct-q8_0": {
+    "file_bytes": 3285485678,
+    "params_b": 3.09,
+    "gguf_type": "Q8_0"
+  },
+  "qwen2.5:3b-instruct-fp16": {
+    "file_bytes": 6178326637,
+    "params_b": 3.09,
+    "gguf_type": "F16"
+  },
+  "qwen2.5:7b-instruct-q4_K_M": {
+    "file_bytes": 4683087332,
+    "params_b": 7.62,
+    "gguf_type": "Q4_K_M"
+  },
+  "qwen2.5:7b-instruct-q3_K_M": {
+    "file_bytes": 3808404964,
+    "params_b": 7.62,
+    "gguf_type": "Q3_K_M"
+  },
+  "qwen2.5:7b-instruct-q2_K": {
+    "file_bytes": 3015953890,
+    "params_b": 7.62,
+    "gguf_type": "Q2_K"
+  },
+  "llama3.2:3b": {
+    "file_bytes": 2019393189,
+    "params_b": 3.21,
+    "gguf_type": "Q4_K_M"
+  },
+  "llama3.2:3b-instruct-q8_0": {
+    "file_bytes": 3421914787,
+    "params_b": 3.21,
+    "gguf_type": "Q8_0"
+  },
+  "llama3.2:3b-instruct-fp16": {
+    "file_bytes": 6433703586,
+    "params_b": 3.21,
+    "gguf_type": "F16"
+  }
+}

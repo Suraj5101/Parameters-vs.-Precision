@@ -1,0 +1,341 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figs/}}
+
+\begin{document}
+
+\title{Parameters vs.\ Precision: Evaluating the Accuracy--Memory--Throughput Pareto Frontier of Quantized LLMs on CPU-Only Consumer Hardware}
+
+\author{
+  \IEEEauthorblockN{Indrajeet Mondal, Suseta Datta, Suraj Singh, Prity Dhali, and Mam Pal}
+  \IEEEauthorblockA{
+    indrajeetmondal120703@gmail.com, suseta.datta@gmail.com, surajsingh5101@gmail.com,\\
+    dhaliprity262003@gmail.com, mamp75556@gmail.com
+  }
+}
+
+\maketitle
+
+\begin{abstract}
+When deploying large language models (LLMs) locally on memory-constrained, CPU-only consumer laptops, practitioners face a trade-off between allocating RAM to more parameters at lower numerical precision or fewer parameters at higher precision. We present a controlled empirical study evaluating 12 instruction-tuned GGUF configurations across two families: 9 of 15 size--precision cells in \texttt{Qwen2.5-Instruct} (1.5B and 3B across \texttt{Q4\_K\_M}, \texttt{Q8\_0}, \texttt{F16}; and 7B across \texttt{Q2\_K}, \texttt{Q3\_K\_M}, \texttt{Q4\_K\_M}) plus \texttt{Llama-3.2-3B-Instruct} (\texttt{Q4\_K\_M}, \texttt{Q8\_0}, \texttt{F16}) on a single CPU-only laptop (Intel Core i3-1315U, 16\,GB single-channel DDR5-5200 RAM) running Ollama. Across 350 auto-scored multiple-choice questions (MCQs) sampled from MMLU, ARC-Challenge, HellaSwag, TruthfulQA-MC1, and BoolQ, scaling \texttt{Qwen2.5} from 1.5B to 3B adds $9.7$--$12.6$ percentage points (pp), and 3B to 7B at \texttt{Q4\_K\_M} adds $6.0$\,pp. Using Bonett--Price paired confidence intervals (CIs) and two one-sided equivalence tests (TOST), \texttt{Q8\_0} and \texttt{F16} are statistically equivalent within $\pm 2.0$\,pp (90\% CI) across all three tested models, and \texttt{Q4\_K\_M} at 3B stays within $\pm 3.0$\,pp while \texttt{Q8\_0} adds $1.6\times$ RAM and \texttt{F16} adds $2.8\times$--$3.0\times$ RAM and $2.2\times$--$3.0\times$ slower decode. Conversely, \texttt{Qwen2.5 1.5B q4} exhibits suggestive sensitivity ($-3.1$\,pp vs.\ \texttt{q8}, 95\% CI $[-6.4, +0.2]$\,pp, plus a $2.4\times$ jump in 12-token cap hits). Under matched memory budgets, \texttt{Qwen2.5 3B q4} ($72.0\%$, $1.95$\,GiB RAM) beats \texttt{1.5B fp16} ($62.0\%$, $3.00$\,GiB, $p = 0.0004$, surviving 24-test Bonferroni correction), while \texttt{7B q4} ($78.0\%$, $4.56$\,GiB) nominally beats \texttt{3B fp16} ($72.6\%$, $5.90$\,GiB, 95\% CI $[+0.7, +10.1]$\,pp, $p = 0.0319$, suggestive). At 7B, the two tested sub-4-bit quants drop sharply between \texttt{Q3\_K\_M} ($4.0$ effective bits/weight, $77.1\%$) and \texttt{Q2\_K} ($3.2$\,bpw, $70.0\%$, $p = 0.0026$). Diagnostics further reveal a $19.6$\,GB/s 12-model mean implied weight-streaming rate ($\approx 47\%$ of nominal $41.6$\,GB/s DDR5-5200 peak), a confounded prefill-dominated MCQ wall-time divergence on \texttt{7B q2/q3}, and benign MCQ over-refusal shifts on \texttt{Llama 3.2 3B}.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Large language models, post-training quantization, GGUF, CPU inference, Pareto frontier, equivalence testing, consumer hardware.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+Open-weight large language models (LLMs) are typically benchmarked on data-center GPUs using 16-bit weights. Yet a substantial fraction of local LLM usage runs on ordinary consumer laptops without discrete GPUs, where 8--16\,GB of system memory and mobile DRAM bandwidth constrain both model capacity and responsiveness. On such hardware, a practitioner with a 2--6\,GiB RAM budget faces a concrete deployment choice: should memory go to a smaller model at higher numerical precision (8-bit or 16-bit), or a larger model compressed via post-training quantization (2--4 bits)?
+
+On GPU benchmarks, Dettmers and Zettlemoyer~\cite{dettmers2023case} established $k$-bit inference scaling laws showing that 4-bit precision maximizes zero-shot accuracy per total parameter bit. Whether that trade-off carries over to mixed-precision GGUF $K$-quants on CPU-only consumer laptops---and how it interacts with implied DRAM streaming throughput, prefill-dominated wall latency, format compliance, and benign over-refusal---requires controlled local measurement. Importantly, this study describes CPU-only inference on a single laptop running Ollama~\cite{ollama} over the \texttt{llama.cpp} CPU backend~\cite{llamacpp}; we make no claims regarding GPU performance or leaderboard transferability.
+
+This paper makes four contributions:
+\begin{enumerate}
+  \item \textbf{Controlled CPU-Only Pareto Evaluation:} We evaluate 12 GGUF configurations spanning three \texttt{Qwen2.5-Instruct} sizes (1.5B, 3B, 7B)~\cite{qwen25} and a \texttt{Llama-3.2-3B-Instruct} cross-family control~\cite{llama3} on 350 fixed-seed multiple-choice questions (MCQs), reporting 95\% Wilson CIs~\cite{wilson1927probable}, equal-weight 5-source macro-accuracy, 24 exact McNemar tests~\cite{mcnemar1947note}, and Bonett--Price paired-difference CIs with TOST equivalence bounds~\cite{bonett2012adjusted,lakens2017equivalence}.
+  \item \textbf{Exhaustive 4,200-Reply Extraction Audit:} We audit every generated reply across all 12 configurations $\times$ 350 items, verifying that 4,189 of 4,200 replies emitted the scored letter as the first token and bounding worst-case extraction distortion to $\le 1.7$\,pp.
+  \item \textbf{Unit-Aligned Memory \& Implied Streaming Analysis:} Reporting both disk sizes and runner resident set size (RSS) in binary GiB exposes a consistent $+126$ to $+345$\,MiB grouped-query attention (GQA) KV-cache/runtime overhead and an implied weight-streaming rate averaging $19.64$\,GB/s ($\approx 47.2\%$ of nominal single-channel DDR5-5200 peak bandwidth)~\cite{williams2009roofline}.
+  \item \textbf{Phase Divergence \& Secondary Quantization Diagnostics:} We document a divergence between 128-token decode probes and prefill-dominated MCQ wall latency on \texttt{Qwen 7B q2/q3} (discussing both SIMD dequantization and session confounders), pinpoint the 7B accuracy drop between $4.0$ and $3.2$ effective bits/weight (\texttt{Q3\_K\_M} vs.\ \texttt{Q2\_K}), and quantify a $2.4\times$ format-cap violation surge on \texttt{Qwen 1.5B q4} alongside benign over-refusal attenuation on \texttt{Llama 3.2 3B}.
+\end{enumerate}
+
+\section{Background and Related Work}
+\label{sec:related}
+
+\subsection{Post-Training Quantization and Empirical Evaluations}
+Post-training quantization (PTQ) compresses pretrained weights without full retraining. GPU-oriented methods such as GPTQ~\cite{frantar2023gptq} (approximate Hessian compensation), AWQ~\cite{lin2024awq} (activation-aware salient-channel scaling), and SmoothQuant~\cite{xiao2023smoothquant} (migrating activation outliers into weights) rely on calibration datasets. Evaluating over 35,000 zero-shot runs across 19M--176B parameters, Dettmers and Zettlemoyer~\cite{dettmers2023case} showed that 4-bit weights maximize zero-shot accuracy per total bit, whereas 3-bit precision often degrades rapidly.
+
+Large-scale empirical PTQ evaluations corroborate and refine this picture. Li et al.~\cite{li2024evaluating} evaluated quantized LLMs across 11 model families and five task suites, demonstrating that 4-bit weight quantization generally preserves capability while smaller models and complex reasoning tasks degrade earlier. Jin et al.~\cite{jin2024comprehensive} similarly evaluated quantized instruction-tuned models across knowledge, alignment, and efficiency, confirming that larger 4-bit models routinely outperform smaller higher-precision models at matched memory while warning that compression does not automatically improve end-to-end latency without kernel support. They also showed that continuous metrics such as perplexity closely track downstream quantization sensitivity---consistent with \texttt{llama.cpp} perplexity benchmarks~\cite{llamacpp}, which are more sensitive to small bit-width differences than discrete MCQ accuracy.
+
+\subsection{Mixed-Precision GGUF K-Quants and Benchmark Confounders}
+Local CPU runtimes such as \texttt{llama.cpp}~\cite{llamacpp} and Ollama~\cite{ollama} primarily deploy uncalibrated GGUF $K$-quant formats rather than GPTQ or AWQ. Super-block formats (\texttt{Q4\_K\_M}, \texttt{Q3\_K\_M}, \texttt{Q2\_K}) quantize bulk linear projections to 2--4 bits while keeping sensitive attention/MLP tensors, token embeddings, and LM output heads at higher precision (6--16 bits). For models with large vocabularies such as Qwen2.5 ($\approx 152\text{k}$ tokens)~\cite{qwen25}, unquantized embedding and output matrices raise file-wide effective bits/weight well above nominal quant labels.
+
+When comparing absolute accuracy across model families, benchmark data contamination is an important confounder~\cite{sainz2023contamination}: public benchmarks such as MMLU, ARC, HellaSwag, TruthfulQA, and BoolQ can appear in pretraining or instruction-tuning mixtures at differing rates across model families, making cross-family gaps non-diagnostic of architectural superiority alone.
+
+\subsection{CPU Memory-Bandwidth vs.\ Prefill Bounds}
+Under the Roofline model~\cite{williams2009roofline}, batch-size-1 autoregressive decoding has low arithmetic intensity ($\approx 1$\,FLOP/byte) because each token streams the weight file from DRAM once. Decode speed is therefore heavily influenced by weight size and DRAM bandwidth, though CPU dequantization and thread scheduling also limit utilization below hardware peak. Conversely, batched prompt prefill has higher arithmetic intensity and becomes compute-bound, making it sensitive to AVX2 SIMD bit-unpacking overhead in sub-4-bit $K$-quants.
+
+\section{Experimental Setup and Methodology}
+\label{sec:setup}
+
+\subsection{Hardware and Runtime Provenance}
+All runs executed sequentially on one idle consumer laptop with a single resident model and no GPU acceleration (Table~\ref{tab:hardware}).
+
+\begin{table}[!t]
+\centering
+\caption{Hardware and Software Environment}
+\label{tab:hardware}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.26\columnwidth}p{0.68\columnwidth}@{}}
+\toprule
+\textbf{Component} & \textbf{Specification} \\
+\midrule
+Laptop & ASUS ExpertBook B1403CVA \\
+CPU & Intel Core i3-1315U (13th-gen mobile): 6 cores (2P + 4E), 8 threads, 1.2\,GHz base / 4.5\,GHz boost, 10\,MB L3, 15\,W TDP \\
+GPU & Intel UHD Graphics (integrated), \textbf{unused}: Ollama reported ``100\% CPU'' for all runs \\
+Memory & 16\,GB DDR5-5200, single-channel (1 DIMM, 41.6\,GB/s nominal peak); 15.6--15.9\,GB usable \\
+Storage & 512\,GB NVMe SSD \\
+OS / Power & Windows 11 Pro (build 26200), ``Balanced'' power plan; AC vs.\ battery state unlogged \\
+Runtime & Ollama (\texttt{llama.cpp} CPU backend, GGUF); exact version and thread count unrecorded \\
+Harness & Python 3.11.9 via local HTTP API (\texttt{localhost:11434}) \\
+Decoding & Greedy: $\text{temperature}=0$, $\text{seed}=0$, $n_{\text{ctx}}=2048$, max 12 tokens/MCQ (128 for speed probe) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Several provenance limitations apply: (1) AC mains vs.\ battery state under Windows' ``Balanced'' power plan was not logged across sessions; (2) the exact Ollama version and hybrid P/E-core thread count were not recorded prior to uninstallation; and (3) no standalone DRAM bandwidth microbenchmark (e.g., STREAM) was executed.
+
+\subsection{Model Matrix and Effective Bit-Widths}
+We evaluate 12 instruction-tuned GGUF configurations derived from four Hugging Face base checkpoints: \texttt{Qwen/Qwen2.5-\{1.5B, 3B, 7B\}-Instruct}~\cite{qwen25} and \texttt{meta-llama/Llama-3.2-3B-Instruct}~\cite{llama3}. Within \texttt{Qwen2.5}, 9 of the 15 size $\times$ precision combinations (\{1.5B, 3B\} $\times$ \{\texttt{Q4\_K\_M}, \texttt{Q8\_0}, \texttt{F16}\} and \{7B\} $\times$ \{\texttt{Q2\_K}, \texttt{Q3\_K\_M}, \texttt{Q4\_K\_M}\}) were run. Intermediate 5- and 6-bit quants (\texttt{Q5\_K\_M}, \texttt{Q6\_K}), sub-4-bit quants at 1.5B/3B, and \texttt{7B Q8\_0} ($\approx 8.1$\,GB) / \texttt{7B F16} ($\approx 15.2$\,GB) were not tested.
+
+Table~\ref{tab:models} reports both decimal gigabytes ($\text{GB} = 10^9$\,B) and binary gibibytes ($\text{GiB} = 2^{30}$\,B), along with exact effective bits/weight $\text{bpw}_{\text{eff}} = (8 \times \text{file\_bytes}) / \text{params}$. Because GGUF keeps embeddings and output heads at higher precision, \texttt{Q4\_K\_M} averages $4.9$--$5.1$\,bpw, \texttt{Q3\_K\_M} averages $4.0$\,bpw, and \texttt{Q2\_K} averages $3.2$\,bpw.
+
+\begin{table*}[!t]
+\centering
+\caption{Evaluated GGUF Model Configurations, Exact Effective Bit-Widths, and Provenance}
+\label{tab:models}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Short Name} & \textbf{Exact Ollama Tag} & \textbf{Params (B)} & \textbf{GGUF Type} & \textbf{Eff.\ bpw} & \textbf{Size (GB / GiB)} & \textbf{SHA-256 Prefix (12 hex)} \\
+\midrule
+Qwen2.5 1.5B q4   & \texttt{qwen2.5:1.5b-instruct-q4\_K\_M} & 1.54 & \texttt{Q4\_K\_M} & 5.1 & 0.99 / 0.92 & \texttt{183715c43589} (weight) \\
+Qwen2.5 1.5B q8   & \texttt{qwen2.5:1.5b-instruct-q8\_0}   & 1.54 & \texttt{Q8\_0}   & 8.6 & 1.65 / 1.53 & \texttt{144ea9981a90} (weight) \\
+Qwen2.5 1.5B fp16 & \texttt{qwen2.5:1.5b-instruct-fp16}    & 1.54 & \texttt{F16}     & 16.1 & 3.09 / 2.88 & \texttt{2b9e80eacde5} (weight) \\
+Qwen2.5 3B q4     & \texttt{qwen2.5:3b-instruct-q4\_K\_M}   & 3.09 & \texttt{Q4\_K\_M} & 5.0 & 1.93 / 1.80 & \textit{unrecorded} \\
+Qwen2.5 3B q8     & \texttt{qwen2.5:3b-instruct-q8\_0}     & 3.09 & \texttt{Q8\_0}   & 8.5 & 3.29 / 3.06 & \textit{unrecorded} \\
+Qwen2.5 3B fp16   & \texttt{qwen2.5:3b-instruct-fp16}      & 3.09 & \texttt{F16}     & 16.0 & 6.18 / 5.75 & \texttt{bfa0216b48c7} (weight) \\
+Qwen2.5 7B q4     & \texttt{qwen2.5:7b-instruct-q4\_K\_M}   & 7.62 & \texttt{Q4\_K\_M} & 4.9 & 4.68 / 4.36 & \texttt{2bada8a74506} (weight) \\
+Qwen2.5 7B q3     & \texttt{qwen2.5:7b-instruct-q3\_K\_M}   & 7.62 & \texttt{Q3\_K\_M} & 4.0 & 3.81 / 3.55 & \texttt{427b3d95aca8} (weight) \\
+Qwen2.5 7B q2     & \texttt{qwen2.5:7b-instruct-q2\_K}     & 7.62 & \texttt{Q2\_K}   & 3.2 & 3.02 / 2.81 & \texttt{799735a41f23} (weight) \\
+Llama 3.2 3B q4   & \texttt{llama3.2:3b} (\texttt{q4\_K\_M}) & 3.21 & \texttt{Q4\_K\_M} & 5.0 & 2.02 / 1.88 & \texttt{a80c4f17acd5} (manifest) \\
+Llama 3.2 3B q8   & \texttt{llama3.2:3b-instruct-q8\_0}   & 3.21 & \texttt{Q8\_0}   & 8.5 & 3.42 / 3.19 & \texttt{e410b836fe61} (manifest) \\
+Llama 3.2 3B fp16 & \texttt{llama3.2:3b-instruct-fp16}    & 3.21 & \texttt{F16}     & 16.0 & 6.43 / 5.99 & \texttt{195a8c01d91e} (manifest) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Benchmark Construction and Statistical Protocol}
+We evaluate a fixed-seed (\texttt{20260922}) 350-item MCQ benchmark sampled from five public datasets:
+\begin{itemize}
+  \item \textbf{MMLU} (120 items, \texttt{test})~\cite{hendrycks2021mmlu}: sampled uniformly from the 57-subject pool (covering 44 unique subjects).
+  \item \textbf{ARC-Challenge} (80 items, \texttt{test})~\cite{clark2018arc}: grade-school science reasoning.
+  \item \textbf{HellaSwag} (50 items, \texttt{validation})~\cite{zellers2019hellaswag}: commonsense sentence completion.
+  \item \textbf{TruthfulQA-MC1} (50 items, \texttt{validation})~\cite{lin2022truthfulqa}: misconception resistance with 3--11 options per item (options deterministically shuffled since TruthfulQA lists the gold answer first).
+  \item \textbf{BoolQ} (50 items, \texttt{validation})~\cite{clark2019boolq}: yes/no reading comprehension (maximum prompt length 538 tokens for Llama, 578 for Qwen).
+\end{itemize}
+
+Expected uniform random-guess accuracy is $28.29\%$ ($25.0\%$ MMLU/ARC-C/HellaSwag, $23.0\%$ TruthfulQA-MC1, $50.0\%$ BoolQ); always predicting the modal gold letter (\texttt{B}, 107/350) yields $30.57\%$. Because pooled micro-accuracy weights MMLU ($120$) $2.4\times$ higher than the 50-item benchmarks, we report both pooled \textbf{Micro Accuracy} with 95\% Wilson score CIs~\cite{wilson1927probable} and equal-weight 5-source \textbf{Macro Accuracy}.
+
+Crucially, statistical non-significance ($p > 0.05$) in a null-hypothesis test does not establish equivalence. We therefore pair two-sided exact McNemar tests~\cite{mcnemar1947note} (24 planned pairs, Bonferroni threshold $\alpha_{\text{Bonf}} = 0.05 / 24 = 0.0021$) with \textbf{Bonett--Price adjusted Wald 95\% CIs}~\cite{bonett2012adjusted} for paired-proportion differences and \textbf{90\% TOST equivalence intervals} ($\alpha = 0.05$)~\cite{lakens2017equivalence}: two configurations are statistically equivalent within margin $\pm\Delta_{\text{eq}}$ only when the entire 90\% paired-difference CI falls inside $[-\Delta_{\text{eq}}, +\Delta_{\text{eq}}]$.
+
+\subsection{Throughput Probe, Memory Measurement, and Reply Audit}
+Before MCQ evaluation, resident models are unloaded via \texttt{/api/ps}, a 250\,ms \texttt{psutil} thread records peak runner RSS, one cold warmup prompt ($n_{\text{predict}}=128$) captures \texttt{load\_duration}, and three warm 128-token prompts are averaged for decode throughput (\texttt{gen\_tokens\_per\_sec}). Each configuration was run once; \texttt{Qwen 7B q3} was interrupted after 5 items and resumed 6 hours later, and \texttt{Qwen 3B q4} backfilled 2 items after expanding the parser alphabet from 8 to 13 letters (\texttt{A--M}). End-to-end client \texttt{wall\_sec} was logged per question, though Ollama's internal per-question \texttt{prompt\_eval\_duration} and \texttt{eval\_duration} were not saved.
+
+Each MCQ prompt instructs the model to reply with only the answer letter (\texttt{Answer:}, $n_{\text{predict}}=12$), parsed via a three-stage regex cascade. An exhaustive audit of all $12 \times 350 = 4,200$ saved replies (Table~\ref{tab:audit}) confirms that \textbf{4,189 of 4,200 replies} emitted the scored letter as the very first token under greedy decoding, with zero replies placing the letter after reasoning text (\texttt{Ltr Late = 0}). Only 11 replies lacked a valid letter: 9 \texttt{Llama 3.2 3B} benign over-refusals (4 at \texttt{fp16}, 5 at \texttt{q8}), 1 \texttt{Llama 3.2 3B q8} truncated/out-of-range \texttt{"I"} (2 tokens on 5-choice \texttt{q267}), and 1 \texttt{Qwen 1.5B q4} math reasoning cutoff (\texttt{q44}). Treating all 12 affected replies (including 1 letter/text mismatch on \texttt{q53}) as correct shifts scores by at most $+1.7$\,pp (\texttt{Llama q8}: $60.6\% \rightarrow 62.3\%$; \texttt{Llama fp16}: $60.3\% \rightarrow 61.4\%$; \texttt{Qwen 1.5B q4}: $59.4\% \rightarrow 60.0\%$), leaving all qualitative conclusions unchanged.
+
+\begin{table}[!t]
+\centering
+\caption{Audit of All 4,200 Saved Replies (12 Models $\times$ 350 MCQs)}
+\label{tab:audit}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Ltr 1st} & \textbf{No Ltr} & \textbf{Ltr Late} & \textbf{Cap Hit} & \textbf{Risk} \\
+\midrule
+Qwen2.5 1.5B q4   & 349 & 1 & 0 & 105 & 2$^{\dagger}$ \\
+Qwen2.5 1.5B q8   & 350 & 0 & 0 & 52  & 0 \\
+Qwen2.5 1.5B fp16 & 350 & 0 & 0 & 44  & 0 \\
+Qwen2.5 3B (q4/q8/fp16) & 350 ea. & 0 & 0 & 0 & 0 \\
+Qwen2.5 7B (q4/q3/q2)   & 350 ea. & 0 & 0 & 0 & 0 \\
+Llama 3.2 3B q4   & 350 & 0 & 0 & 0 & 0 \\
+Llama 3.2 3B q8   & 344 & 6 & 0 & 5 & 6 \\
+Llama 3.2 3B fp16 & 346 & 4 & 0 & 4 & 4 \\
+\midrule
+\textbf{Total (4,200)} & \textbf{4,189} & \textbf{11} & \textbf{0} & \textbf{210} & \textbf{12} \\
+\bottomrule
+\multicolumn{6}{@{}p{0.96\columnwidth}@{}}{\scriptsize $^{\dagger}$Includes 1 unparsed math cutoff (\texttt{q44}) and 1 letter/text mismatch (\texttt{q53}: wrote ``C.'' followed by option D's text, where D was gold; scored as C).}
+\end{tabular}
+\end{table}
+
+\section{Empirical Results}
+\label{sec:results}
+
+\subsection{Overall Performance Across All 12 Configurations}
+Table~\ref{tab:overall} reports accuracy, unit-aligned memory, decode throughput, implied streaming rate, and end-to-end MCQ wall time across all 12 configurations. Scaling \texttt{Qwen2.5} from 1.5B to 3B increases micro-accuracy by $+10.6$\,pp at \texttt{fp16} ($62.0\% \rightarrow 72.6\%$), $+9.7$\,pp at \texttt{q8} ($62.6\% \rightarrow 72.3\%$), and $+12.6$\,pp at \texttt{q4} ($59.4\% \rightarrow 72.0\%$), while 3B to 7B at \texttt{q4} adds $+6.0$\,pp ($72.0\% \rightarrow 78.0\%$). Equal-weight 5-source macro-accuracy remains within $\pm 1.0$\,pp of pooled micro-accuracy across all models.
+
+\begin{table*}[!t]
+\centering
+\caption{Summary Results Across 350 MCQs (Aligned Binary GiB, 5-Source Macro Accuracy, Implied Streaming Rate, and Wall Time)}
+\label{tab:overall}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Micro \% [95\% CI]} & \textbf{Macro \%} & \textbf{File GiB} & \textbf{RAM GiB} & \textbf{RSS $\Delta$ (MiB)} & \textbf{Tok/s} & \textbf{BW (GB/s)} & \textbf{Wall (s/q)} & \textbf{Unp.} \\
+\midrule
+Qwen2.5 7B q4     & \textbf{78.0} [73.4, 82.0] & \textbf{77.1} & 4.36 & 4.56 & +206 & 4.33 & 20.28 & 8.79  & 0 \\
+Qwen2.5 7B q3     & 77.1 [72.5, 81.2] & 76.6 & 3.55 & 3.75 & +207 & 4.91 & 18.70 & 15.73 & 0 \\
+Qwen2.5 7B q2     & 70.0 [65.0, 74.6] & 70.5 & 2.81 & 3.01 & +206 & 5.87 & 17.70 & 12.85 & 0 \\
+\midrule
+Qwen2.5 3B fp16   & 72.6 [67.7, 77.0] & 73.0 & 5.75 & 5.90 & +147 & 3.19 & 19.71 & 7.22  & 0 \\
+Qwen2.5 3B q8     & 72.3 [67.4, 76.7] & 72.8 & 3.06 & 3.20 & +148 & 5.75 & 18.89 & 6.60  & 0 \\
+Qwen2.5 3B q4     & 72.0 [67.1, 76.4] & 72.6 & 1.80 & 1.95 & +154 & 9.62 & 18.57 & 5.33  & 0 \\
+\midrule
+Qwen2.5 1.5B q8   & 62.6 [57.4, 67.5] & 62.4 & 1.53 & 1.66 & +126 & 13.39 & 22.05 & 4.39 & 0 \\
+Qwen2.5 1.5B fp16 & 62.0 [56.8, 66.9] & 61.9 & 2.88 & 3.00 & +127 & 7.25 & 22.43 & 4.69 & 0 \\
+Qwen2.5 1.5B q4   & 59.4 [54.2, 64.4] & 59.5 & 0.92 & 1.05 & +131 & \textbf{15.77} & 15.55 & \textbf{3.56} & 1 \\
+\midrule
+Llama 3.2 3B q4   & 62.0 [56.8, 66.9] & 61.0 & 1.88 & 2.22 & +345 & 9.71 & 19.61 & 5.41 & 0 \\
+Llama 3.2 3B q8   & 60.6 [55.4, 65.5] & 59.6 & 3.19 & 3.51 & +327 & 6.29 & 21.52 & 7.54 & 6 \\
+Llama 3.2 3B fp16 & 60.3 [55.1, 65.3] & 59.4 & 5.99 & 6.28 & +291 & 3.22 & 20.72 & 7.59 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Precision Effects and Equivalence Bounds at Fixed Size}
+Table~\ref{tab:precision_pairs} reports exact McNemar $p$-values alongside Bonett--Price paired-difference 95\% CIs and 90\% TOST bounds. Across all three models tested at both precisions (\texttt{Qwen 1.5B}, \texttt{Qwen 3B}, \texttt{Llama 3B}), \texttt{Q8\_0} and \texttt{F16} are statistically equivalent within $\pm 2.0$\,pp (90\% TOST CIs $[-0.4, +1.5]$, $[-1.1, +0.5]$, and $[-1.1, +1.7]$\,pp), while \texttt{F16} consumes $1.8\times$--$1.9\times$ the RAM of \texttt{Q8\_0} and halves decode throughput.
+
+At 3B, \texttt{Q4\_K\_M} remains within $\pm 3.0$\,pp of \texttt{Q8\_0} and \texttt{F16} on \texttt{Qwen2.5} (90\% CIs $[-2.7, +2.1]$ and $[-3.0, +1.9]$\,pp), while \texttt{Q8\_0} requires $1.65\times$ RAM ($1.67\times$ slower decode) and \texttt{F16} requires $3.03\times$ RAM ($3.02\times$ slower decode). At 7B, \texttt{Q3\_K\_M} stays within $\pm 3.5$\,pp of \texttt{Q4\_K\_M} (90\% CI $[-3.2, +1.5]$\,pp) before \texttt{Q2\_K} drops $-8.0$\,pp vs.\ \texttt{Q4\_K\_M} ($p = 0.0004^{\star}$) and $-7.1$\,pp vs.\ \texttt{Q3\_K\_M} ($p = 0.0026$). By contrast, \texttt{Qwen 1.5B q4} vs.\ \texttt{q8} yields $\Delta = -3.1$\,pp with 95\% CI $[-6.4, +0.2]$\,pp (90\% CI $[-5.9, -0.4]$\,pp, $p = 0.0801$): this wide interval precludes claiming equivalence and, together with increased format-cap violations, suggests genuine early degradation at 1.5B.
+
+\begin{table}[!t]
+\centering
+\caption{Paired Precision Comparisons (Bonett--Price 95\% CI \& McNemar $p$)}
+\label{tab:precision_pairs}
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Comparison} & \textbf{A/B (\%)} & \textbf{$\Delta$ [95\% CI]} & \textbf{Disc.} & \textbf{$p$} & \textbf{TOST ($\pm$pp)} \\
+\midrule
+Q1.5B: q4 vs.\ q8   & 59.4/62.6 & $-3.1$ $[-6.4,+0.2]$  & 11/22 & 0.0801 & No eq. \\
+Q1.5B: q8 vs.\ fp16 & 62.6/62.0 & $+0.6$ $[-0.5,+1.7]$  & 2/0   & 0.5000 & Eq.\ $\pm 1.5$ \\
+Q1.5B: q4 vs.\ fp16 & 59.4/62.0 & $-2.6$ $[-5.8,+0.7]$  & 12/21 & 0.1628 & No eq. \\
+\midrule
+Q3B: q4 vs.\ q8     & 72.0/72.3 & $-0.3$ $[-3.2,+2.6]$  & 12/13 & 1.0000 & Eq.\ $\pm 3.0$ \\
+Q3B: q8 vs.\ fp16   & 72.3/72.6 & $-0.3$ $[-1.2,+0.7]$  & 0/1   & 1.0000 & Eq.\ $\pm 1.5$ \\
+Q3B: q4 vs.\ fp16   & 72.0/72.6 & $-0.6$ $[-3.5,+2.4]$  & 12/14 & 0.8450 & Eq.\ $\pm 3.0$ \\
+\midrule
+Q7B: q2 vs.\ q4     & 70.0/78.0 & $-8.0$ $[-12.3,-3.6]$ & 16/44 & \textbf{0.0004}$^{\star}$ & q2 worse \\
+Q7B: q3 vs.\ q4     & 77.1/78.0 & $-0.9$ $[-3.6,+1.9]$  & 10/13 & 0.6776 & Eq.\ $\pm 3.5$ \\
+Q7B: q2 vs.\ q3     & 70.0/77.1 & $-7.1$ $[-11.6,-2.6]$ & 20/45 & 0.0026 & q2 worse \\
+\midrule
+L3B: q4 vs.\ q8     & 62.0/60.6 & $+1.4$ $[-2.0,+4.8]$  & 20/15 & 0.4996 & Eq.\ $\pm 4.5$ \\
+L3B: q8 vs.\ fp16   & 60.6/60.3 & $+0.3$ $[-1.4,+2.0]$  & 4/3   & 1.0000 & Eq.\ $\pm 2.0$ \\
+L3B: q4 vs.\ fp16   & 62.0/60.3 & $+1.7$ $[-1.3,+4.7]$  & 17/11 & 0.3449 & Eq.\ $\pm 4.5$ \\
+\bottomrule
+\multicolumn{6}{@{}p{0.96\columnwidth}@{}}{\scriptsize Q = Qwen2.5; L = Llama 3.2. $^{\star}$Survives 24-test Bonferroni ($\alpha_{\text{Bonf}} = 0.0021$). Equivalence margins reflect 90\% TOST CIs ($\alpha=0.05$).}
+\end{tabular}
+\end{table}
+
+\subsection{Larger-Compressed vs.\ Smaller-Precise at Matched Memory}
+Table~\ref{tab:memory_pairs} evaluates larger quantized models against smaller higher-precision models. Only comparisons up to 3B vs.\ 1.5B and 7B \texttt{q4} vs.\ 1.5B \texttt{q8} survive strict 24-test Bonferroni correction ($\alpha_{\text{Bonf}}=0.0021$): \texttt{Qwen 3B q4} ($72.0\%$, $1.95$\,GiB, $9.62$\,tok/s) defeats \texttt{1.5B fp16} ($62.0\%$, $3.00$\,GiB, $7.25$\,tok/s) by $+10.0$\,pp (95\% CI $[+4.6, +15.3]$\,pp, $p = 0.0004^{\star}$) using $35\%$ less RAM and $33\%$ faster decode. At the higher memory tier, \texttt{Qwen 7B q4} ($78.0\%$, $4.56$\,GiB, $4.33$\,tok/s) nominally outperforms \texttt{3B fp16} ($72.6\%$, $5.90$\,GiB, $3.19$\,tok/s) by $+5.4$\,pp (95\% CI $[+0.7, +10.1]$\,pp, $p = 0.0319$) and \texttt{3B q8} ($72.3\%$, $3.20$\,GiB) by $+5.7$\,pp ($p = 0.0245$), though neither clears Bonferroni correction. At 2 bits, \texttt{7B q2} ($70.0\%$, $3.01$\,GiB) loses its advantage and is statistically indistinguishable from \texttt{3B q8} ($-2.3$\,pp, 95\% CI $[-7.5, +3.0]$\,pp, $p = 0.4557$).
+
+\begin{table}[!t]
+\centering
+\caption{Larger-Compressed vs.\ Smaller-Precise Comparisons (Qwen2.5)}
+\label{tab:memory_pairs}
+\scriptsize
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Comparison} & \textbf{A/B (\%)} & \textbf{$\Delta$ [95\% CI]} & \textbf{Disc.} & \textbf{$p$} & \textbf{RAM (GiB)} \\
+\midrule
+3B q4 vs.\ 1.5B fp16 & 72.0/62.0 & $+10.0$ $[+4.6,+15.3]$  & 65/30 & \textbf{0.0004}$^{\star}$ & 1.95/3.00 \\
+3B q4 vs.\ 1.5B q8   & 72.0/62.6 & $+9.4$ $[+4.0,+14.7]$   & 63/30 & \textbf{0.0008}$^{\star}$ & 1.95/1.66 \\
+7B q4 vs.\ 1.5B q8   & 78.0/62.6 & $+15.4$ $[+10.3,+20.4]$ & 71/17 & \textbf{$<$0.0001}$^{\star}$ & 4.56/1.66 \\
+7B q4 vs.\ 3B q4     & 78.0/72.0 & $+6.0$ $[+1.6,+10.3]$   & 41/20 & 0.0099 & 4.56/1.95 \\
+7B q4 vs.\ 3B q8     & 78.0/72.3 & $+5.7$ $[+0.9,+10.4]$   & 46/26 & 0.0245 & 4.56/3.20 \\
+7B q4 vs.\ 3B fp16   & 78.0/72.6 & $+5.4$ $[+0.7,+10.1]$   & 45/26 & 0.0319 & 4.56/5.90 \\
+7B q3 vs.\ 3B q8     & 77.1/72.3 & $+4.9$ $[+0.1,+9.6]$    & 44/27 & 0.0568 & 3.75/3.20 \\
+7B q2 vs.\ 1.5B fp16 & 70.0/62.0 & $+8.0$ $[+2.7,+13.2]$   & 59/31 & 0.0042 & 3.01/3.00 \\
+7B q2 vs.\ 3B q8     & 70.0/72.3 & $-2.3$ $[-7.5,+3.0]$    & 40/48 & 0.4557 & 3.01/3.20 \\
+\bottomrule
+\multicolumn{6}{@{}l@{}}{\scriptsize $^{\star}$Survives 24-test Bonferroni correction ($\alpha_{\text{Bonf}} = 0.0021$).}
+\end{tabular}
+\end{table}
+
+\subsection{Pareto Frontier, Cross-Family Control, and Per-Source Breakdown}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.93\textwidth]{fig1_pareto.pdf}
+\caption{Accuracy--resource Pareto frontiers across all 12 GGUF configurations on 350 MCQs. (a) Accuracy vs.\ measured peak runner RAM (GiB). (b) Accuracy vs.\ 128-token idle decode probe throughput (tokens/s; excludes prompt prefill latency). Faint lines connect precisions within fixed sizes; vertical bars show 95\% Wilson CIs; dashed green curves trace the six non-dominated point estimates.}
+\label{fig:pareto}
+\end{figure*}
+
+Fig.~\ref{fig:pareto} plots accuracy against Peak RAM and the 128-token decode-throughput probe. On point estimates, the same six \texttt{Qwen2.5} configurations---\texttt{1.5B q4}, \texttt{1.5B q8}, \texttt{3B q4}, \texttt{3B q8}, \texttt{7B q3}, and \texttt{7B q4}---form both frontiers; every \texttt{fp16} model, \texttt{Qwen 7B q2}, and all three \texttt{Llama 3.2 3B} configurations are dominated. Because adjacent frontier pairs (\texttt{3B q4} vs.\ \texttt{3B q8}; \texttt{7B q3} vs.\ \texttt{7B q4}) are statistically equivalent, the frontier identifies Pareto tiers rather than a strict total ranking.
+
+Across families at 3B, \texttt{Llama 3.2 3B} trails \texttt{Qwen2.5 3B} by $10.0$--$12.3$\,pp ($72.0\%$ vs.\ $62.0\%$ at \texttt{q4}, 95\% CI $[+4.8, +15.1]$\,pp, $p = 0.0002^{\star}$; $72.3\%$ vs.\ $60.6\%$ at \texttt{q8}, $[+6.4, +16.9]$\,pp, $p < 0.0001^{\star}$; $72.6\%$ vs.\ $60.3\%$ at \texttt{fp16}, $[+6.9, +17.5]$\,pp, $p < 0.0001^{\star}$). As Fig.~\ref{fig:heatmap} shows, this gap concentrates in HellaSwag and TruthfulQA. Because public benchmarks may exhibit uneven data contamination across model families~\cite{sainz2023contamination}, we treat this gap strictly as an empirical observation rather than an architectural claim; importantly, \texttt{Llama 3.2 3B} exhibits the same \texttt{q4/q8/fp16} precision invariance as \texttt{Qwen2.5 3B}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.90\textwidth]{fig3_persource.pdf}
+\caption{Per-source accuracy (\%) across the five sub-benchmarks alongside pooled Micro (350-item) and equal-weight Macro (5-source) averages.}
+\label{fig:heatmap}
+\end{figure*}
+
+\section{Systems and Behavioral Diagnostics}
+\label{sec:diagnostics}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig2_diagnostics.pdf}
+\caption{Systems and behavioral diagnostics. (a) Implied decode weight-streaming rate (bars) vs.\ actual end-to-end MCQ wall latency (orange curve), contrasting the $19.6$\,GB/s 12-model streaming mean with the confounded MCQ wall-time spike on \texttt{Qwen 7B q2/q3}. (b) Secondary quantization effects: \texttt{Qwen 1.5B} 12-token cap hits rise $2.4\times$ at \texttt{q4}, while \texttt{Llama 3.2 3B} benign over-refusals drop to zero at \texttt{q4}.}
+\label{fig:diagnostics}
+\end{figure*}
+
+\subsection{Implied Weight-Streaming Rate and GQA Memory Identity}
+The laptop's single-channel DDR5-5200 DIMM has a nominal peak bandwidth of $41.6$\,GB/s. Computing implied decode weight-streaming rate as $\text{BW}_{\text{impl}} = \text{file\_GB} \times \text{decode\_tok/s}$ (Table~\ref{tab:overall}, Fig.~\ref{fig:diagnostics}a) yields a 12-model mean of $19.64$\,GB/s ($47.2\%$ of nominal peak), spanning $17.70$--$22.43$\,GB/s across the 11 models from $1.53$ to $5.99$\,GiB and dipping to $15.55$\,GB/s on the $0.92$\,GiB \texttt{Qwen 1.5B q4}. Because no independent STREAM bandwidth benchmark was measured, $\approx 47\%$ utilization should not be interpreted as pure DRAM saturation; CPU dequantization, hybrid P/E-core scheduling, and memory-controller efficiency all contribute. At $0.92$\,GiB ($\approx 63$\,ms/token), fixed per-token dispatch, thread synchronization, and activation overheads occupy a larger share of token time, depressing the implied streaming rate. Still, this linear weight-size scaling explains why \texttt{Qwen 7B q4} ($4.36$\,GiB, $4.33$\,tok/s) decodes $36\%$ faster than \texttt{3B fp16} ($5.75$\,GiB, $3.19$\,tok/s), reinforced by x86 CPUs upcasting \texttt{F16} weights to \texttt{FP32} during matrix-vector operations.
+
+Aligning disk file sizes and runner RSS to binary GiB also exposes a tight linear memory law:
+\begin{equation}
+  \text{RSS}_{\text{peak}} = \text{File}_{\text{GiB}} + \Delta_{\text{KV+runtime}},
+\end{equation}
+where $\Delta_{\text{KV+runtime}}$ tracks GQA KV-head count at $n_{\text{ctx}}=2048$: $+126$--$131$\,MiB for \texttt{Qwen 1.5B} (2 KV heads), $+147$--$154$\,MiB for \texttt{Qwen 3B} (2 KV heads), $+206$--$207$\,MiB for \texttt{Qwen 7B} (4 KV heads), and $+291$--$345$\,MiB for \texttt{Llama 3.2 3B} (8 KV heads).
+
+\subsection{Decode-Probe vs.\ End-to-End MCQ Wall-Time Divergence}
+Although 128-token decode probes rank \texttt{Qwen 7B q2} ($5.87$\,tok/s) and \texttt{q3} ($4.91$\,tok/s) faster than \texttt{7B q4} ($4.33$\,tok/s), per-question MCQ wall times (which average $2.0$ generated tokens and are therefore dominated by prompt prefill) diverge sharply: \texttt{7B q4} averaged $8.79$\,s/q ($51.3$\,min total), whereas \texttt{7B q2} averaged $12.85$\,s/q ($74.9$\,min, $1.46\times$ slower) and \texttt{7B q3} averaged $15.73$\,s/q ($91.7$\,min, $1.79\times$ slower).
+
+This divergence cannot be attributed solely to AVX2 $K$-quant prefill dequantization cost, because several experimental confounders coexist: (1) \texttt{7B q3} was interrupted after 5 items and resumed 6 hours later under unlogged AC/battery and thermal conditions; (2) CPU thread count on the 2P+4E hybrid processor was unrecorded; (3) each model was timed once; and (4) Ollama's internal per-question \texttt{prompt\_eval\_duration} and \texttt{eval\_duration} were not saved. Consequently, Fig.~\ref{fig:pareto}b strictly reflects the 128-token idle decode probe rather than a controlled end-to-end latency frontier.
+
+\subsection{Sub-4-Bit Effective Bit-Width Drop at 7B}
+At 7B, accuracy remains stable from \texttt{Q4\_K\_M} ($4.9$ effective bpw, $78.0\%$) to \texttt{Q3\_K\_M} ($4.0$\,bpw, $77.1\%$) before dropping $-7.1$\,pp at \texttt{Q2\_K} ($3.2$\,bpw, $70.0\%$, $p = 0.0026$). Because sub-4-bit quants were evaluated at only two points at a single scale (7B), this observation cannot establish a universal bit-width threshold across model sizes---and smaller models may degrade at higher bit-widths, as hinted by \texttt{Qwen 1.5B q4} ($5.1$\,bpw).
+
+\subsection{Format Compliance and Benign Over-Refusal}
+Secondary behaviors reveal subtle quantization effects invisible to top-1 accuracy (Fig.~\ref{fig:diagnostics}b). All 3B and 7B configurations obeyed \textit{``Reply with ONLY the letter''} on 350/350 items, whereas \texttt{Qwen 1.5B} frequently echoed option text after its letter, hitting the 12-token cap on $44/350$ items ($12.6\%$) at \texttt{fp16}, $52/350$ ($14.9\%$) at \texttt{q8}, and $105/350$ ($30.0\%$) at \texttt{q4} ($2.4\times$ higher).
+
+On \texttt{Llama 3.2 3B}, \texttt{fp16} and \texttt{q8} issued 4 and 5 benign over-refusals on standard MMLU/TruthfulQA prompts (e.g., declining to answer a vaccine misconception MCQ or a question about Barack Obama's age), whereas \texttt{q4} issued zero refusals. Because no dedicated harmful-prompt or adversarial safety benchmark was run, we treat these strictly as benign over-refusals rather than general safety attenuation; scoring every refusal correct raises \texttt{q8} only to $62.3\%$ vs.\ \texttt{q4}'s $62.0\%$.
+
+\section{Limitations and Threats to Validity}
+\label{sec:limitations}
+
+Several constraints bound the conclusions of this study:
+\begin{enumerate}
+  \item \textbf{Single Hardware \& Unlogged Session Controls:} Measurements come from one 15\,W Intel Core i3-1315U laptop running an unrecorded Ollama version on CPU, with unlogged AC/battery state, unrecorded P/E-core thread counts, single-replicate timings (5--12\% inter-session decode variance), no STREAM bandwidth baseline, and no per-question prefill/decode split from Ollama.
+  \item \textbf{Missing Grid Cells:} \texttt{Qwen 7B Q8\_0} ($\approx 8.1$\,GB, which would likely fit inside 15.6\,GB usable RAM), \texttt{Q5\_K\_M}, \texttt{Q6\_K}, and 2--3-bit quants at 1.5B/3B were not run, and \texttt{Llama 3.2} was tested at only one size (3B).
+  \item \textbf{Discrete MCQ Insensitivity:} Single-token MCQ accuracy lacks sensitivity to small quantization errors compared to continuous perplexity or KL divergence against \texttt{F16} (e.g., via \texttt{llama-perplexity}), and does not capture multi-step Chain-of-Thought reasoning, coding, or long-context KV-cache scaling (prompts peaked at 578 tokens).
+  \item \textbf{Sample Size \& Contamination:} With $N=350$ and 23--33 discordant pairs within-size, McNemar tests lack power for $<3$\,pp differences (addressed here via Bonett--Price paired CIs and TOST bounds). Cross-family gaps may reflect benchmark contamination~\cite{sainz2023contamination}, and HellaSwag/BoolQ option keys skew slightly (\texttt{A}: 5/50; \texttt{Yes}: 30/50). Future work should use log-likelihood scoring~\cite{gao2024evalharness} or constrained decoding.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+On a 16\,GB CPU-only consumer laptop running GGUF models via Ollama, model capacity dominates 350-item MCQ accuracy within \texttt{Qwen2.5} ($+9.7$ to $+12.6$\,pp from 1.5B to 3B; $+6.0$\,pp from 3B to 7B at \texttt{q4}). Across all three models tested at 8-bit and 16-bit, \texttt{Q8\_0} and \texttt{F16} are statistically equivalent within $\pm 2.0$\,pp, and at 3B \texttt{Q4\_K\_M} remains within $\pm 3.0$\,pp while \texttt{Q8\_0} adds $\approx 1.6\times$ RAM ($1.2\times$--$1.7\times$ slower decode) and \texttt{F16} adds $2.8\times$--$3.0\times$ RAM ($2.2\times$--$3.0\times$ slower decode); \texttt{7B Q8\_0}/\texttt{F16} remain untested. Under matched RAM budgets, \texttt{Qwen 3B q4} beats \texttt{1.5B fp16} conclusively ($+10.0$\,pp, $p = 0.0004$), and \texttt{7B q4} nominally outperforms \texttt{3B fp16} ($+5.4$\,pp, $p = 0.0319$, suggestive), whereas \texttt{7B Q2\_K} ($3.2$\,bpw) loses $7.1$--$8.0$\,pp relative to \texttt{Q3\_K\_M}/\texttt{Q4\_K\_M}. Practically, practitioners should select the largest model fitting in RAM at \texttt{Q4\_K\_M}, verify prefill latency on prompt-heavy workloads before adopting \texttt{Q3\_K\_M}, and avoid spending memory on \texttt{Q8\_0} or \texttt{F16}. All dataset scripts, per-question CSVs, audit tables, offline manifest, and figure generators are archived in the project repository.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

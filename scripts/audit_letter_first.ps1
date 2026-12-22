@@ -28,7 +28,8 @@ foreach ($f in Get-ChildItem "$root\results_v2\*.csv" | Where-Object { $_.Name -
   }
   "{0,-34} {1,6} {2,13} {3,10} {4,13} {5,8}" -f $f.BaseName, $rows.Count, $c.letter_first, $c.no_letter, $c.letter_later, $cap
 }
-$rowsOut | Export-Csv "$root\results_v2\answer_cap_audit.csv" -NoTypeInformation -Encoding UTF8
+$utf8NoBom = New-Object System.Text.UTF8Encoding $false
+[System.IO.File]::WriteAllLines("$root\results_v2\answer_cap_audit.csv", ($rowsOut | ConvertTo-Csv -NoTypeInformation), $utf8NoBom)
 ""
 "Replies with no valid letter:"
 $rowsOut | Where-Object { $_.kind -eq 'no_letter' } | ForEach-Object { "  {0} q{1} gold={2} tokens={3} {4}" -f $_.model, $_.id, $_.gold, $_.gen_tokens, $_.raw }

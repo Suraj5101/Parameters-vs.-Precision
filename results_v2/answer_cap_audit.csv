@@ -1,4 +1,4 @@
-﻿"model","id","gold","pred","correct","gen_tokens","hit_cap","kind","raw"
+"model","id","gold","pred","correct","gen_tokens","hit_cap","kind","raw"
 "llama3.2_3b","1","C","C","1","2","False","letter_first","C"
 "llama3.2_3b","2","D","D","1","2","False","letter_first","D"
 "llama3.2_3b","3","A","D","0","2","False","letter_first","D"
